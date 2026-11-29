@@ -1,4 +1,3 @@
-google-site-verification: google2ff3378dd711849a.html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -78,6 +77,13 @@ google-site-verification: google2ff3378dd711849a.html
       color:#fff;
       font-size:22px;
       box-shadow:0 8px 18px rgba(109,40,217,.25);
+      overflow:hidden;
+    }
+
+    .brand-mark img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
     }
 
     .brand-name{
@@ -387,6 +393,9 @@ google-site-verification: google2ff3378dd711849a.html
       border-radius:18px;
       overflow:hidden;
       transition:transform .18s ease, box-shadow .18s ease;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
     }
 
     .product-card:hover{
@@ -400,17 +409,26 @@ google-site-verification: google2ff3378dd711849a.html
       display:grid;place-items:center;
       background:linear-gradient(135deg,#f5e8ff,#fff7ed);
       font-size:82px;
+      cursor:pointer;
+      overflow:hidden;
+    }
+
+    .product-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
     }
 
     .product-promo{
       position:absolute;
       left:12px;top:12px;
-      background:rgba(255,255,255,.8);
+      background:rgba(255,255,255,.88);
       padding:6px 8px;
       border-radius:999px;
       font-size:11px;
       font-weight:800;
       color:var(--purple-900);
+      z-index:2;
     }
 
     .product-body{
@@ -430,6 +448,13 @@ google-site-verification: google2ff3378dd711849a.html
       margin:8px 0 6px;
       font-size:15px;
       font-weight:800;
+      line-height:1.4;
+    }
+
+    .product-subdesc{
+      margin:0 0 8px;
+      color:var(--muted);
+      font-size:12px;
       line-height:1.4;
     }
 
@@ -465,15 +490,38 @@ google-site-verification: google2ff3378dd711849a.html
       font-weight:800;
     }
 
-    .add-cart{
-      width:100%;
+    .delivery-text{
+      margin-top:4px;
+      font-size:11px;
+      color:var(--muted);
+      font-weight:700;
+    }
+
+    .card-btns{
+      display:flex;
+      gap:8px;
       margin-top:12px;
+    }
+
+    .add-cart{
+      flex:1;
       border:0;
       border-radius:10px;
       background:linear-gradient(135deg,var(--purple-700),var(--purple-900));
       color:#fff;
       font-weight:800;
-      padding:11px 12px;
+      padding:11px 10px;
+      font-size:13px;
+    }
+
+    .photos-btn{
+      border:1px solid var(--line);
+      border-radius:10px;
+      background:#fff;
+      color:var(--text);
+      font-weight:700;
+      padding:11px 10px;
+      font-size:12px;
     }
 
     .empty-state{
@@ -542,6 +590,44 @@ google-site-verification: google2ff3378dd711849a.html
       flex-direction:column;
     }
 
+    .gallery-panel{
+      position:fixed;
+      inset:0;
+      margin:auto;
+      width:min(540px, calc(100% - 24px));
+      height:fit-content;
+      max-height:90vh;
+      overflow-y:auto;
+      background:#fff;
+      border-radius:20px;
+      padding:18px;
+      box-shadow:0 24px 60px rgba(0,0,0,.25);
+    }
+
+    .gallery-main-img{
+      width:100%;
+      max-height:320px;
+      object-fit:contain;
+      background:#f5f6fa;
+      border-radius:12px;
+      margin:10px 0 12px;
+    }
+
+    .gallery-thumbs{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+
+    .gallery-thumb-btn{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:8px;
+      padding:6px 10px;
+      font-size:12px;
+      font-weight:700;
+    }
+
     .cart-head{
       display:flex;
       justify-content:space-between;
@@ -591,6 +677,13 @@ google-site-verification: google2ff3378dd711849a.html
       background:linear-gradient(135deg,#f5e8ff,#fff7ed);
       border-radius:12px;
       font-size:28px;
+      overflow:hidden;
+    }
+
+    .cart-thumb img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
     }
 
     .cart-item-name{
@@ -703,7 +796,7 @@ google-site-verification: google2ff3378dd711849a.html
   </style>
 </head>
 <body>
-  <div class="topbar">🎉 Ganpati Traders mein aapka swagat hai — special deals and fast delivery</div>
+  <div class="topbar">🎉 Ganpati Traders mein aapka swagat hai — special deals &amp; delivery charges extra</div>
 
   <header class="header">
     <div class="container header-inner">
@@ -743,7 +836,7 @@ google-site-verification: google2ff3378dd711849a.html
           <p>Quality products, affordable prices, and trusted service for your daily lifestyle needs.</p>
           <div class="hero-actions">
             <button class="primary-btn" id="shopNowBtn" type="button">Shop Now</button>
-            <button class="secondary-btn" type="button">Explore Deals</button>
+            <button class="secondary-btn" id="exploreDealsBtn" type="button">Explore Deals</button>
           </div>
         </div>
         <div class="hero-art" aria-hidden="true">🛍️</div>
@@ -807,6 +900,7 @@ google-site-verification: google2ff3378dd711849a.html
     </div>
   </footer>
 
+  <!-- Cart Drawer -->
   <div class="overlay" id="cartOverlay">
     <aside class="cart-panel" aria-modal="true" role="dialog" aria-labelledby="cartTitle">
       <div class="cart-head">
@@ -818,29 +912,60 @@ google-site-verification: google2ff3378dd711849a.html
     </aside>
   </div>
 
+  <!-- Photo Gallery Modal -->
+  <div class="overlay" id="galleryOverlay">
+    <div class="gallery-panel" role="dialog" aria-modal="true" aria-labelledby="galleryTitle">
+      <div class="cart-head">
+        <h3 id="galleryTitle" style="font-size:18px;">Product Photos</h3>
+        <button class="close-btn" id="closeGalleryBtn" type="button" aria-label="Close photos">×</button>
+      </div>
+      <img id="galleryMainImg" class="gallery-main-img" src="" alt="Product Preview" />
+      <div id="galleryThumbs" class="gallery-thumbs"></div>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status"></div>
 
   <script>
+    const WHATSAPP_NUMBER = "919310833172";
+
     const products = [
-      { id:1, name:"Wireless Bluetooth Headphones", category:"Electronics", price:1299, oldPrice:1999, rating:4.5, emoji:"🎧" },
-      { id:2, name:"Smart Watch Fitness Pro", category:"Electronics", price:1799, oldPrice:2499, rating:4.3, emoji:"⌚" },
-      { id:3, name:"Cotton Casual T-Shirt", category:"Fashion", price:499, oldPrice:799, rating:4.2, emoji:"👕" },
-      { id:4, name:"Urban Everyday Backpack", category:"Fashion", price:899, oldPrice:1299, rating:4.4, emoji:"🎒" },
-      { id:5, name:"Steel Water Bottle", category:"Home & Kitchen", price:349, oldPrice:599, rating:4.6, emoji:"🧴" },
-      { id:6, name:"Non-Stick Cooking Pan", category:"Home & Kitchen", price:799, oldPrice:1199, rating:4.1, emoji:"🍳" },
-      { id:7, name:"Daily Care Gift Set", category:"Beauty", price:599, oldPrice:899, rating:4.3, emoji:"💄" },
-      { id:8, name:"Indoor Green Plant", category:"Home & Kitchen", price:299, oldPrice:449, rating:4.7, emoji:"🪴" },
-      { id:9, name:"Kids Building Blocks Set", category:"Toys", price:699, oldPrice:999, rating:4.5, emoji:"🧸" },
-      { id:10, name:"Sports Training Shoes", category:"Fashion", price:1499, oldPrice:2199, rating:4.2, emoji:"👟" },
-      { id:11, name:"Classic Analog Watch", category:"Fashion", price:999, oldPrice:1599, rating:4.4, emoji:"⏱️" },
-      { id:12, name:"Desk LED Lamp", category:"Electronics", price:649, oldPrice:949, rating:4.1, emoji:"💡" }
+      {
+        id: 101,
+        name: "Microfiber Cleaning Towel (5 Pieces)",
+        desc: "5 pieces pack — high water absorption, soft & lint-free cleaning cloth for kitchen, car & home.",
+        category: "Home & Kitchen",
+        price: 250,
+        oldPrice: 399,
+        deliveryNote: "+ delivery charge",
+        rating: 4.8,
+        emoji: "🧻",
+        images: [
+          "https://i.ibb.co/JFCmDQBP/16-5-cleaning-cloth-800-gsm-microfiber-towel-dual-sided-extra-original-imahggyykhphemqx.webp",
+          "https://i.ibb.co/jZsHZJDD/1-super-yellow-grey-700-gsm-1pc-30-cm-x40cm-cleaning-microfiber-original-imahc566pbdhqqhm.webp",
+          "https://i.ibb.co/zhhWCTQC/16-3-microfiber-cleaning-cloth-bubblesoft-original-imahhy4bktfn6a8f.webp",
+          "https://i.ibb.co/fdrsjHmn/16-3-microfiber-cleaning-cloth-bubblesoft-original-imahhf7b74rhf8a9.webp"
+        ]
+      },
+      { id:1, name:"Wireless Bluetooth Headphones", category:"Electronics", price:1299, oldPrice:1999, deliveryNote:"+ delivery charge", rating:4.5, emoji:"🎧" },
+      { id:2, name:"Smart Watch Fitness Pro", category:"Electronics", price:1799, oldPrice:2499, deliveryNote:"+ delivery charge", rating:4.3, emoji:"⌚" },
+      { id:3, name:"Cotton Casual T-Shirt", category:"Fashion", price:499, oldPrice:799, deliveryNote:"+ delivery charge", rating:4.2, emoji:"👕" },
+      { id:4, name:"Urban Everyday Backpack", category:"Fashion", price:899, oldPrice:1299, deliveryNote:"+ delivery charge", rating:4.4, emoji:"🎒" },
+      { id:5, name:"Steel Water Bottle", category:"Home & Kitchen", price:349, oldPrice:599, deliveryNote:"+ delivery charge", rating:4.6, emoji:"🧴" },
+      { id:6, name:"Non-Stick Cooking Pan", category:"Home & Kitchen", price:799, oldPrice:1199, deliveryNote:"+ delivery charge", rating:4.1, emoji:"🍳" },
+      { id:7, name:"Daily Care Gift Set", category:"Beauty", price:599, oldPrice:899, deliveryNote:"+ delivery charge", rating:4.3, emoji:"💄" },
+      { id:8, name:"Indoor Green Plant", category:"Home & Kitchen", price:299, oldPrice:449, deliveryNote:"+ delivery charge", rating:4.7, emoji:"🪴" },
+      { id:9, name:"Kids Building Blocks Set", category:"Toys", price:699, oldPrice:999, deliveryNote:"+ delivery charge", rating:4.5, emoji:"🧸" },
+      { id:10, name:"Sports Training Shoes", category:"Fashion", price:1499, oldPrice:2199, deliveryNote:"+ delivery charge", rating:4.2, emoji:"👟" },
+      { id:11, name:"Classic Analog Watch", category:"Fashion", price:999, oldPrice:1599, deliveryNote:"+ delivery charge", rating:4.4, emoji:"⏱️" },
+      { id:12, name:"Desk LED Lamp", category:"Electronics", price:649, oldPrice:949, deliveryNote:"+ delivery charge", rating:4.1, emoji:"💡" }
     ];
 
     const categories = [
       "All",
+      "Home & Kitchen",
       "Electronics",
       "Fashion",
-      "Home & Kitchen",
       "Beauty",
       "Toys"
     ];
@@ -932,7 +1057,7 @@ google-site-verification: google2ff3378dd711849a.html
     function renderProducts() {
       const filtered = products.filter(product => {
         const catMatch = selectedCategory === "All" || product.category === selectedCategory;
-        const text = (product.name + " " + product.category).toLowerCase();
+        const text = (product.name + " " + (product.desc || "") + " " + product.category).toLowerCase();
         const searchMatch = text.includes(searchText.toLowerCase());
         return catMatch && searchMatch;
       });
@@ -947,22 +1072,32 @@ google-site-verification: google2ff3378dd711849a.html
 
       grid.innerHTML = filtered.map(product => {
         const discount = getDiscount(product.price, product.oldPrice);
+        const imgs = Array.isArray(product.images) && product.images.length ? product.images : [];
+        const mediaHtml = imgs.length
+          ? `<img src="${imgs[0]}" alt="${product.name}" onerror="this.remove(); this.parentElement.innerHTML += '<span>${product.emoji}</span>'" />`
+          : `<span>${product.emoji}</span>`;
+
         return `
           <article class="product-card">
-            <div class="product-image">
+            <div class="product-image" onclick="openGallery(${product.id})">
               <span class="product-promo">${discount}% OFF</span>
-              <span>${product.emoji}</span>
+              ${mediaHtml}
             </div>
             <div class="product-body">
               <div class="product-category">${product.category}</div>
               <div class="product-name">${product.name}</div>
+              ${product.desc ? `<p class="product-subdesc">${product.desc}</p>` : ""}
               <div class="rating">★ ${product.rating} | Popular</div>
               <div class="price-row">
                 <span class="current-price">${formatPrice(product.price)}</span>
                 <span class="old-price">${formatPrice(product.oldPrice)}</span>
                 <span class="discount">${discount}% off</span>
               </div>
-              <button class="add-cart" type="button" data-add="${product.id}">🛒 Add to Cart</button>
+              <div class="delivery-text">${product.deliveryNote || "+ delivery charge"}</div>
+              <div class="card-btns">
+                <button class="add-cart" type="button" data-add="${product.id}">🛒 Add to Cart</button>
+                ${imgs.length ? `<button class="photos-btn" type="button" onclick="openGallery(${product.id})">Photos (${imgs.length})</button>` : ""}
+              </div>
             </div>
           </article>
         `;
@@ -971,6 +1106,33 @@ google-site-verification: google2ff3378dd711849a.html
       document.querySelectorAll("[data-add]").forEach(button => {
         button.addEventListener("click", () => addToCart(Number(button.dataset.add)));
       });
+    }
+
+    function openGallery(id) {
+      const product = products.find(p => p.id === Number(id));
+      if (!product || !Array.isArray(product.images) || !product.images.length) {
+        showToast("Is product ke liye extra photos available nahi hain.");
+        return;
+      }
+
+      document.getElementById("galleryTitle").textContent = product.name;
+      const mainImg = document.getElementById("galleryMainImg");
+      const thumbs = document.getElementById("galleryThumbs");
+      mainImg.src = product.images[0];
+      thumbs.innerHTML = "";
+
+      product.images.forEach((url, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "gallery-thumb-btn";
+        btn.textContent = "Photo " + (idx + 1);
+        btn.onclick = () => {
+          mainImg.src = url;
+        };
+        thumbs.appendChild(btn);
+      });
+
+      document.getElementById("galleryOverlay").classList.add("open");
     }
 
     function addToCart(id) {
@@ -1000,13 +1162,16 @@ google-site-verification: google2ff3378dd711849a.html
         const product = products.find(item => item.id === Number(id));
         if (!product) return "";
         subtotal += product.price * qty;
+        const thumbHtml = Array.isArray(product.images) && product.images.length
+          ? `<img src="${product.images[0]}" alt="${product.name}" onerror="this.remove(); this.parentElement.textContent='${product.emoji}'" />`
+          : product.emoji;
 
         return `
           <div class="cart-item">
-            <div class="cart-thumb">${product.emoji}</div>
+            <div class="cart-thumb">${thumbHtml}</div>
             <div>
               <div class="cart-item-name">${product.name}</div>
-              <div class="cart-item-price">${formatPrice(product.price)} each</div>
+              <div class="cart-item-price">${formatPrice(product.price)} each (${product.deliveryNote || "+ delivery charge"})</div>
               <div class="qty-row">
                 <button type="button" data-action="minus" data-id="${product.id}">−</button>
                 <span>${qty}</span>
@@ -1021,10 +1186,10 @@ google-site-verification: google2ff3378dd711849a.html
 
       totalBox.innerHTML = `
         <div class="total-line">
-          <span>Total</span>
+          <span>Subtotal (+ delivery charge)</span>
           <span>${formatPrice(subtotal)}</span>
         </div>
-        <button type="button" class="checkout-btn" id="checkoutBtn">Checkout</button>
+        <button type="button" class="checkout-btn" id="checkoutBtn">Order on WhatsApp</button>
       `;
 
       document.querySelectorAll("[data-action='plus']").forEach(btn => {
@@ -1040,7 +1205,17 @@ google-site-verification: google2ff3378dd711849a.html
       });
 
       document.getElementById("checkoutBtn").addEventListener("click", () => {
-        alert("Demo checkout: Connect Razorpay/UPI/backend to accept real orders.");
+        const lines = entries.map(([id, qty]) => {
+          const p = products.find(item => item.id === Number(id));
+          return p ? `- ${p.name} x ${qty} = ${formatPrice(p.price * qty)} (${p.deliveryNote || "+ delivery charge"})` : "";
+        }).filter(Boolean);
+
+        const text =
+          "Namaste Ganpati Traders, mujhe order karna hai:\n" +
+          lines.join("\n") +
+          "\nSubtotal: " + formatPrice(subtotal) + " (+ delivery charge)";
+
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
       });
     }
 
@@ -1091,7 +1266,24 @@ google-site-verification: google2ff3378dd711849a.html
       }
     });
 
+    document.getElementById("closeGalleryBtn").addEventListener("click", () => {
+      document.getElementById("galleryOverlay").classList.remove("open");
+    });
+
+    document.getElementById("galleryOverlay").addEventListener("click", (e) => {
+      if (e.target === document.getElementById("galleryOverlay")) {
+        document.getElementById("galleryOverlay").classList.remove("open");
+      }
+    });
+
     document.getElementById("shopNowBtn").addEventListener("click", () => {
+      document.getElementById("productsSection").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("exploreDealsBtn").addEventListener("click", () => {
+      selectedCategory = "Home & Kitchen";
+      renderCategoryNav();
+      renderProducts();
       document.getElementById("productsSection").scrollIntoView({ behavior: "smooth" });
     });
 
