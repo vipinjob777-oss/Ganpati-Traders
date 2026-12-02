@@ -3,1452 +3,712 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ganpati Traders | Online Shopping</title>
+  <title>Ganpati Traders | Online Shopping Site for Microfiber Towels & 5-Blade Choppers</title>
   <style>
-    :root{
-      --purple-900:#4c1d95;
-      --purple-700:#6d28d9;
-      --purple-500:#8b5cf6;
-      --orange-500:#f97316;
-      --orange-600:#ea580c;
-      --text:#111827;
-      --muted:#6b7280;
-      --line:#e5e7eb;
-      --bg:#f5f6fa;
-      --white:#fff;
-      --green:#16a34a;
-      --shadow:0 14px 28px rgba(17,24,39,.08);
-    }
-
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{
-      margin:0;
-      font-family:Arial,Helvetica,sans-serif;
-      color:var(--text);
-      background:var(--bg);
-    }
-    a{text-decoration:none;color:inherit}
-    button,input{font:inherit}
-    button{cursor:pointer}
-    img{max-width:100%;display:block}
-
-    .topbar{
-      background:var(--purple-900);
-      color:#fff;
-      text-align:center;
-      font-size:12px;
-      padding:8px 12px;
-    }
-
-    .container{
-      width:min(1200px, calc(100% - 24px));
-      margin:0 auto;
-    }
-
-    .header{
-      position:sticky;
-      top:0;
-      z-index:40;
-      background:rgba(255,255,255,.96);
-      backdrop-filter:blur(8px);
-      border-bottom:1px solid #f0f0f0;
-    }
-
-    .header-inner{
-      display:flex;
-      align-items:center;
-      gap:12px;
-      padding:12px 0;
-    }
-
-    .brand{
-      display:flex;
-      align-items:center;
-      gap:10px;
-      min-width:220px;
-      flex-shrink:0;
-    }
-
-    .brand-mark{
-      width:46px;height:46px;border-radius:14px;
-      display:grid;place-items:center;
-      background:linear-gradient(135deg,var(--orange-500),var(--purple-700));
-      color:#fff;
-      font-size:20px;
-      font-weight:900;
-      box-shadow:0 8px 18px rgba(109,40,217,.25);
-      overflow:hidden;
-    }
-
-    .brand-name{
-      display:block;
-      font-size:18px;
-      font-weight:900;
-      letter-spacing:-.04em;
-    }
-
-    .brand-sub{
-      display:block;
-      margin-top:3px;
-      color:var(--muted);
-      font-size:10px;
-    }
-
-    .search-wrap{
-      flex:1;
-      max-width:700px;
-      margin:0 auto;
-    }
-
-    .search-box{
-      display:flex;
-      align-items:center;
-      height:46px;
-      background:#f3f4f6;
-      border:1px solid var(--line);
-      border-radius:12px;
-      overflow:hidden;
-    }
-
-    .search-box input{
-      flex:1;
-      border:0;
-      outline:none;
-      background:transparent;
-      padding:0 14px;
-      font-size:14px;
-      color:var(--text);
-    }
-
-    .search-box button{
-      width:54px;
-      height:100%;
-      border:0;
-      background:linear-gradient(135deg,var(--purple-700),var(--purple-900));
-      color:#fff;
-      font-size:20px;
-    }
-
-    .header-actions{
-      display:flex;
-      align-items:center;
-      margin-left:auto;
-    }
-
-    .cart-btn{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      background:#fff;
-      color:var(--text);
-      border:1px solid var(--line);
-      border-radius:10px;
-      padding:10px 12px;
-      font-weight:800;
-      font-size:13px;
-    }
-
-    .cart-count{
-      display:inline-grid;place-items:center;
-      min-width:22px;height:22px;
-      border-radius:50%;
-      background:var(--orange-500);
-      color:#fff;
-      font-size:11px;
-      font-weight:800;
-      padding:0 6px;
-    }
-
-    .nav{
-      border-top:1px solid #f2f2f2;
-      background:#fff;
-    }
-
-    .nav-inner{
-      display:flex;
-      gap:24px;
-      overflow-x:auto;
-      white-space:nowrap;
-      padding:12px 0;
-    }
-
-    .nav-item{
-      background:none;
-      border:0;
-      color:#374151;
-      font-size:14px;
-      font-weight:700;
-      padding:0;
-    }
-
-    .nav-item.active,
-    .nav-item:hover{
-      color:var(--purple-700);
-    }
-
-    main{
-      padding:20px 0 60px;
-    }
-
-    .hero{
-      position:relative;
-      overflow:hidden;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:20px;
-      padding:34px 30px;
-      border-radius:26px;
-      background:linear-gradient(120deg,#4c1d95,#6d28d9 42%,#9333ea);
-      color:#fff;
-      box-shadow:var(--shadow);
-    }
-
-    .hero::before{
-      content:"";
-      position:absolute;
-      inset:0;
-      background:
-        radial-gradient(circle at 75% 20%, rgba(255,255,255,.22), transparent 18%),
-        radial-gradient(circle at 80% 85%, rgba(255,255,255,.08), transparent 25%);
-    }
-
-    .hero-content, .hero-art{
-      position:relative;
-      z-index:1;
-    }
-
-    .hero-badge{
-      display:inline-block;
-      padding:7px 12px;
-      background:rgba(255,255,255,.12);
-      border:1px solid rgba(255,255,255,.22);
-      border-radius:999px;
-      font-size:11px;
-      font-weight:800;
-      letter-spacing:.04em;
-      text-transform:uppercase;
-    }
-
-    .hero h1{
-      margin:14px 0 12px;
-      font-size:clamp(30px,5vw,52px);
-      line-height:1.08;
-      letter-spacing:-.05em;
-    }
-
-    .hero p{
-      margin:0 0 18px;
-      max-width:540px;
-      color:rgba(255,255,255,.9);
-      line-height:1.7;
-      font-size:16px;
-    }
-
-    .hero-actions{
-      display:flex;
-      flex-wrap:wrap;
-      gap:12px;
-    }
-
-    .primary-btn,.secondary-btn{
-      border:0;
-      border-radius:12px;
-      padding:13px 18px;
-      font-weight:800;
-      font-size:15px;
-    }
-
-    .primary-btn{
-      background:#fff;
-      color:var(--purple-900);
-    }
-
-    .secondary-btn{
-      background:rgba(255,255,255,.12);
-      color:#fff;
-      border:1px solid rgba(255,255,255,.25);
-    }
-
-    .hero-art{
-      width:220px;height:220px;
-      border-radius:50%;
-      display:grid;place-items:center;
-      background:rgba(255,255,255,.1);
-      border:2px solid rgba(255,255,255,.28);
-      font-size:90px;
-      flex-shrink:0;
-      overflow:hidden;
-    }
-
-    .feature-row{
-      display:grid;
-      grid-template-columns:repeat(3, minmax(0,1fr));
-      gap:12px;
-      margin:18px 0 26px;
-    }
-
-    .feature-box{
-      display:flex;
-      align-items:center;
-      gap:12px;
-      background:#fff;
-      border:1px solid var(--line);
-      border-radius:16px;
-      padding:16px 18px;
-      box-shadow:0 8px 18px rgba(17,24,39,.02);
-    }
-
-    .feature-icon{
-      width:42px;height:42px;
-      display:grid;place-items:center;
-      border-radius:12px;
-      background:linear-gradient(135deg,#fef3c7,#f5d0fe);
-      font-size:22px;
-    }
-
-    .feature-title{
-      display:block;
-      font-size:13px;
-      font-weight:800;
-    }
-
-    .feature-text{
-      display:block;
-      color:var(--muted);
-      font-size:12px;
-    }
-
-    .section-head{
-      display:flex;
-      justify-content:space-between;
-      align-items:end;
-      gap:12px;
-      margin:24px 0 14px;
-    }
-
-    .section-head h2{
-      margin:0;
-      font-size:26px;
-      letter-spacing:-.04em;
-    }
-
-    .section-head p{
-      margin:4px 0 0;
-      color:var(--muted);
-      font-size:13px;
-    }
-
-    .section-meta{
-      color:var(--muted);
-      font-size:12px;
-      font-weight:700;
-    }
-
-    .category-grid{
-      display:grid;
-      grid-template-columns:repeat(3, minmax(0,1fr));
-      gap:12px;
-      margin-bottom:16px;
-    }
-
-    .category-card{
-      min-height:110px;
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      justify-content:center;
-      gap:8px;
-      background:#fff;
-      border:1px solid var(--line);
-      border-radius:18px;
-      font-weight:800;
-      color:var(--text);
-      transition:transform .18s ease, box-shadow .18s ease;
-    }
-
-    .category-card:hover{
-      transform:translateY(-3px);
-      box-shadow:var(--shadow);
-    }
-
-    .category-emoji{
-      font-size:32px;
-    }
-
-    .product-grid{
-      display:grid;
-      grid-template-columns:repeat(4,minmax(0,1fr));
-      gap:18px;
-    }
-
-    .product-card{
-      background:#fff;
-      border:1px solid var(--line);
-      border-radius:18px;
-      overflow:hidden;
-      display:flex;
-      flex-direction:column;
-      transition:transform .18s ease, box-shadow .18s ease;
-    }
-
-    .product-card:hover{
-      transform:translateY(-4px);
-      box-shadow:var(--shadow);
-    }
-
-    .product-image{
-      position:relative;
-      height:200px;
-      display:grid;place-items:center;
-      background:linear-gradient(135deg,#f5e8ff,#fff7ed);
-      font-size:78px;
-      overflow:hidden;
-      cursor:pointer;
-    }
-
-    .product-image img{
-      width:100%;
-      height:100%;
-      object-fit:cover;
-    }
-
-    .product-promo{
-      position:absolute;
-      left:12px;top:12px;
-      background:rgba(255,255,255,.92);
-      padding:6px 8px;
-      border-radius:999px;
-      font-size:11px;
-      font-weight:800;
-      color:var(--purple-900);
-      z-index:2;
-    }
-
-    .photo-badge{
-      position:absolute;
-      right:12px;bottom:12px;
-      background:rgba(17,24,39,.78);
-      color:#fff;
-      padding:5px 9px;
-      border-radius:999px;
-      font-size:10px;
-      font-weight:700;
-      z-index:2;
-    }
-
-    .product-body{
-      padding:14px;
-      display:flex;
-      flex-direction:column;
-      flex:1;
-    }
-
-    .product-category{
-      color:var(--muted);
-      text-transform:uppercase;
-      font-size:11px;
-      letter-spacing:.08em;
-      font-weight:700;
-    }
-
-    .product-name{
-      min-height:44px;
-      margin:8px 0 4px;
-      font-size:15px;
-      font-weight:800;
-      line-height:1.4;
-      cursor:pointer;
-    }
-
-    .product-name:hover{
-      color:var(--purple-700);
-    }
-
-    .product-note{
-      font-size:12px;
-      color:var(--muted);
-      margin-bottom:6px;
-    }
-
-    .rating{
-      color:#b45309;
-      font-size:12px;
-      font-weight:700;
-    }
-
-    .price-row{
-      display:flex;
-      align-items:baseline;
-      flex-wrap:wrap;
-      gap:7px;
-      margin-top:8px;
-    }
-
-    .current-price{
-      font-size:21px;
-      font-weight:900;
-      letter-spacing:-.04em;
-    }
-
-    .old-price{
-      color:#9ca3af;
-      text-decoration:line-through;
-      font-size:12px;
-    }
-
-    .discount{
-      color:var(--green);
-      font-size:11px;
-      font-weight:800;
-    }
-
-    .card-actions{
-      margin-top:auto;
-      padding-top:12px;
-      display:flex;
-      flex-direction:column;
-      gap:8px;
-    }
-
-    .add-cart-btn{
-      width:100%;
-      border:0;
-      border-radius:10px;
-      background:linear-gradient(135deg,var(--purple-700),var(--purple-900));
-      color:#fff;
-      font-weight:800;
-      padding:11px 12px;
-    }
-
-    .view-photos-btn{
-      width:100%;
-      border:1px solid var(--line);
-      border-radius:10px;
-      background:#f9fafb;
-      color:var(--text);
-      font-weight:700;
-      font-size:12px;
-      padding:8px 10px;
-    }
-
-    .empty-state{
-      grid-column:1 / -1;
-      background:#fff;
-      border:1px solid var(--line);
-      border-radius:18px;
-      color:var(--muted);
-      padding:42px 20px;
-      text-align:center;
-      font-weight:700;
-    }
-
-    .footer{
-      background:#1f1632;
-      color:#fff;
-      margin-top:52px;
-    }
-
-    .footer-inner{
-      display:flex;
-      justify-content:space-between;
-      align-items:end;
-      gap:20px;
-      padding:28px 0 36px;
-    }
-
-    .footer h3{
-      margin:0 0 8px;
-      font-size:24px;
-    }
-
-    .footer p{
-      margin:4px 0;
-      color:#d6d1f8;
-      line-height:1.7;
-      font-size:14px;
-    }
-
-    .footer-meta{
-      font-size:13px;
-      color:#d6d1f8;
-      white-space:nowrap;
-    }
-
-    .overlay{
-      position:fixed;
-      inset:0;
-      background:rgba(17,24,39,.58);
-      display:none;
-      z-index:60;
-    }
-
-    .overlay.open{
-      display:block;
-    }
-
-    .cart-panel{
-      position:absolute;
-      right:0;top:0;
-      width:min(420px,100%);
-      height:100%;
-      background:#fff;
-      padding:18px;
-      display:flex;
-      flex-direction:column;
-    }
-
-    .cart-head{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      margin-bottom:8px;
-    }
-
-    .cart-head h3{
-      margin:0;
-      font-size:24px;
-      letter-spacing:-.04em;
-    }
-
-    .close-btn{
-      width:36px;height:36px;
-      border:0;border-radius:50%;
-      background:#f3f4f6;
-      font-size:24px;
-      color:var(--text);
-    }
-
-    .cart-items{
-      flex:1;
-      overflow-y:auto;
-      margin:12px 0;
-    }
-
-    .cart-empty{
-      text-align:center;
-      color:var(--muted);
-      padding:36px 12px;
-      font-weight:700;
-    }
-
-    .cart-item{
-      display:grid;
-      grid-template-columns:56px 1fr auto;
-      gap:10px;
-      align-items:center;
-      padding:12px 0;
-      border-bottom:1px solid var(--line);
-    }
-
-    .cart-thumb{
-      width:56px;height:56px;
-      display:grid;place-items:center;
-      background:linear-gradient(135deg,#f5e8ff,#fff7ed);
-      border-radius:12px;
-      font-size:28px;
-      overflow:hidden;
-    }
-
-    .cart-thumb img{
-      width:100%;
-      height:100%;
-      object-fit:cover;
-    }
-
-    .cart-item-name{
-      font-size:13px;
-      font-weight:800;
-      margin-bottom:4px;
-    }
-
-    .cart-item-price{
-      color:var(--muted);
-      font-size:11px;
-    }
-
-    .qty-row{
-      display:flex;
-      align-items:center;
-      gap:8px;
-      margin-top:7px;
-    }
-
-    .qty-row button{
-      width:24px;height:24px;border:1px solid var(--line);
-      border-radius:7px;background:#fff;
-      font-weight:800;
-    }
-
-    .remove-btn{
-      border:0 !important;
-      background:transparent !important;
-      color:#dc2626;
-      font-size:10px;
-      font-weight:700;
-      margin-left:4px;
-    }
-
-    .cart-total{
-      border-top:1px solid var(--line);
-      padding-top:16px;
-    }
-
-    .total-line{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      font-weight:900;
-      margin-bottom:6px;
-    }
-
-    .delivery-note{
-      font-size:12px;
-      color:var(--muted);
-      margin-bottom:12px;
-    }
-
-    .checkout-btn{
-      width:100%;
-      border:0;
-      border-radius:10px;
-      background:linear-gradient(135deg,#16a34a,#15803d);
-      color:#fff;
-      font-weight:900;
-      padding:13px 16px;
-      font-size:15px;
-    }
-
-    .modal-box{
-      position:relative;
-      width:min(620px, calc(100% - 24px));
-      max-height:90vh;
-      overflow-y:auto;
-      margin:5vh auto;
-      background:#fff;
-      border-radius:20px;
-      padding:20px;
-      box-shadow:0 24px 48px rgba(0,0,0,.22);
-    }
-
-    .modal-main-img{
-      width:100%;
-      height:290px;
-      border-radius:14px;
-      background:linear-gradient(135deg,#f5e8ff,#fff7ed);
-      display:grid;
-      place-items:center;
-      font-size:96px;
-      overflow:hidden;
-      margin:12px 0;
-    }
-
-    .modal-main-img img{
-      width:100%;
-      height:100%;
-      object-fit:contain;
-    }
-
-    .modal-thumbs{
-      display:flex;
-      gap:10px;
-      overflow-x:auto;
-      padding-bottom:6px;
-      margin-bottom:12px;
-    }
-
-    .modal-thumb{
-      width:64px;
-      height:64px;
-      flex-shrink:0;
-      border-radius:10px;
-      border:2px solid var(--line);
-      overflow:hidden;
-      background:#f9fafb;
-      padding:0;
-    }
-
-    .modal-thumb.active{
-      border-color:var(--purple-700);
-    }
-
-    .modal-thumb img{
-      width:100%;
-      height:100%;
-      object-fit:cover;
-    }
-
-    .toast{
-      position:fixed;
-      left:50%;
-      bottom:18px;
-      transform:translateX(-50%) translateY(10px);
-      background:rgba(17,24,39,.94);
-      color:#fff;
-      padding:11px 14px;
-      border-radius:10px;
-      font-size:13px;
-      opacity:0;
-      transition:.2s ease;
-      z-index:90;
-      pointer-events:none;
-    }
-
-    .toast.show{
-      opacity:1;
-      transform:translateX(-50%) translateY(0);
-    }
-
-    @media (max-width:980px){
-      .header-inner{flex-wrap:wrap}
-      .search-wrap{order:3;width:100%;max-width:none}
-      .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-    }
-
-    @media (max-width:700px){
-      .hero{
-        flex-direction:column;
-        align-items:flex-start;
-        padding:25px 20px;
-      }
-      .hero-art{
-        width:160px;height:160px;
-        font-size:70px;
-      }
-      .feature-row{grid-template-columns:1fr}
-      .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-      .footer-inner{flex-direction:column;align-items:flex-start}
-    }
-
-    @media (max-width:420px){
-      .product-grid{grid-template-columns:1fr}
-      .category-grid{grid-template-columns:1fr}
-      .brand-name{font-size:16px}
-      .brand-sub{display:none}
-      .header-inner{padding:10px 0}
-      .topbar{font-size:11px}
-    }
-  </style>
-</head>
-<body>
-  <div class="topbar">🎉 Welcome to Ganpati Traders — Microfiber Cleaning Towels & 5-Blade Kitchen Choppers</div>
-
-  <header class="header">
-    <div class="container header-inner">
-      <a href="#" class="brand" aria-label="Ganpati Traders home">
-        <span class="brand-mark">GT</span>
-        <div>
-          <span class="brand-name">Ganpati Traders</span>
-          <span class="brand-sub">Aapki apni shopping dukaan</span>
-        </div>
-      </a>
-
-      <div class="search-wrap">
-        <form id="searchForm" class="search-box">
-          <input id="searchInput" type="search" placeholder="Search microfiber towel, 600 GSM, 800 GSM, 5-blade chopper..." aria-label="Search products" />
-          <button type="submit">⌕</button>
-        </form>
-      </div>
-
-      <div class="header-actions">
-        <button class="cart-btn" id="openCartBtn" type="button">
-          🛒 Cart <span class="cart-count" id="cartCount">0</span>
-        </button>
-      </div>
-    </div>
-
-    <nav class="nav" aria-label="Main categories">
-      <div class="container nav-inner" id="categoryNav"></div>
-    </nav>
-  </header>
-
-  <main>
-    <div class="container">
-      <section class="hero">
-        <div class="hero-content">
-          <span class="hero-badge">Official Store</span>
-          <h1>Welcome to<br>Ganpati Traders</h1>
-          <p>600–800 GSM Microfiber Cleaning Towels aur Heavy-Duty 5-Blade Vegetable Choppers — seedhe WhatsApp par order karein.</p>
-          <div class="hero-actions">
-            <button class="primary-btn" id="shopNowBtn" type="button">Shop Products</button>
-            <a class="secondary-btn" href="https://wa.me/919310833172?text=Hello%20Ganpati%20Traders,%20mujhe%20towel%20aur%20chopper%20ki%20jankari%20chahiye." target="_blank" rel="noopener">💬 WhatsApp Enquiry</a>
-          </div>
-        </div>
-        <div class="hero-art" aria-hidden="true">🛍️</div>
-      </section>
-
-      <section class="feature-row" aria-label="Benefits">
-        <div class="feature-box">
-          <div class="feature-icon">🚚</div>
-          <div>
-            <span class="feature-title">Fast Delivery</span>
-            <span class="feature-text">Quick doorstep dispatch</span>
-          </div>
-        </div>
-
-        <div class="feature-box">
-          <div class="feature-icon">💬</div>
-          <div>
-            <span class="feature-title">Direct WhatsApp Order</span>
-            <span class="feature-text">Instant confirmation on 9310833172</span>
-          </div>
-        </div>
-
-        <div class="feature-box">
-          <div class="feature-icon">⭐</div>
-          <div>
-            <span class="feature-title">Single & Combo Packs</span>
-            <span class="feature-text">1 Pc, 3 Pcs & 5 Pcs Value Packs</span>
-          </div>
-        </div>
-      </section>
-
-      <div class="section-head">
-        <div>
-          <h2>Categories</h2>
-          <p>Choose your category</p>
-        </div>
-      </div>
-
-      <div id="categoryGrid" class="category-grid"></div>
-
-      <div class="section-head" id="productsSection">
-        <div>
-          <h2>Our Products</h2>
-          <p>Click on any product card to view details & photos | Delivery charge extra</p>
-        </div>
-        <span class="section-meta" id="resultCount">0 products</span>
-      </div>
-
-      <div id="productGrid" class="product-grid"></div>
-    </div>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div>
-        <h3>Ganpati Traders</h3>
-        <p>Trusted supplier of 600–800 GSM Microfiber Cleaning Towels & 5-Blade Vegetable Choppers.</p>
-        <p>📞 Call / WhatsApp: <a href="tel:9310833172">9310833172</a></p>
-      </div>
-      <div class="footer-meta">© <span id="year"></span> Ganpati Traders</div>
-    </div>
-  </footer>
-
-  <div class="overlay" id="cartOverlay">
-    <aside class="cart-panel" aria-modal="true" role="dialog" aria-labelledby="cartTitle">
-      <div class="cart-head">
-        <h3 id="cartTitle">Your Cart</h3>
-        <button class="close-btn" id="closeCartBtn" type="button" aria-label="Close cart">×</button>
-      </div>
-      <div class="cart-items" id="cartItems"></div>
-      <div class="cart-total" id="cartTotal"></div>
-    </aside>
-  </div>
-
-  <div class="overlay" id="galleryOverlay">
-    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="cart-head">
-        <h3 id="modalTitle" style="font-size:19px">Product Details</h3>
-        <button class="close-btn" id="closeGalleryBtn" type="button" aria-label="Close details">×</button>
-      </div>
-      <div class="modal-main-img" id="modalMainImg"></div>
-      <div class="modal-thumbs" id="modalThumbs"></div>
-      <p id="modalDesc" style="margin:6px 0;color:#4b5563;font-size:14px;line-height:1.5"></p>
-      <div id="modalPriceRow" class="price-row" style="margin-bottom:14px"></div>
-      <button type="button" class="add-cart-btn" id="modalAddBtn">🛒 Add to Cart</button>
-    </div>
-  </div>
-
-  <div id="toast" class="toast" role="status"></div>
-
-  <script>
-    const products = [
-      {
-        id: 1,
-        name: "600 GSM Microfiber Cleaning Towel (1 Piece)",
-        category: "Microfiber Towels",
-        price: 69,
-        oldPrice: 129,
-        rating: 4.8,
-        note: "Single Piece | Soft Wet & Dry Car, Bike & Home Cleaning Towel",
-        specs: "600 GSM thick microfiber cloth, lint-free & scratch-free cleaning for car, bike, glass, and kitchen surfaces. Delivery charge extra.",
-        emoji: "🧽",
-        images: []
-      },
-      {
-        id: 2,
-        name: "600 GSM Microfiber Cleaning Towel (Pack of 3)",
-        category: "Microfiber Towels",
-        price: 199,
-        oldPrice: 349,
-        rating: 4.8,
-        note: "3 Pieces Combo | Super Water Absorbent Cleaning Cloths",
-        specs: "Pack of 3 high-absorbency 600 GSM microfiber towels. Washable, reusable, and quick-drying. Delivery charge extra.",
-        emoji: "🧽",
-        images: []
-      },
-      {
-        id: 3,
-        name: "600 GSM Microfiber Cleaning Towel (Pack of 5)",
-        category: "Microfiber Towels",
-        price: 249,
-        oldPrice: 499,
-        rating: 4.9,
-        note: "5 Pieces Value Pack | Best Seller for Car & Home",
-        specs: "Value combo of 5 pieces 600 GSM microfiber cleaning towels for streak-free polishing and dusting. Delivery charge extra.",
-        emoji: "✨",
-        images: []
-      },
-      {
-        id: 4,
-        name: "800 GSM Dual-Sided Microfiber Towel (Pack of 5)",
-        category: "Microfiber Towels",
-        price: 250,
-        oldPrice: 549,
-        rating: 4.9,
-        note: "Extra Thick 800 GSM Dual-Color | 5 Pieces Pack",
-        specs: "Heavy-duty 800 GSM dual-sided plush microfiber cleaning towels (5 pieces set) for deep car detailing and drying. Delivery charge extra.",
-        emoji: "🚗",
-        images: []
-      },
-      {
-        id: 5,
-        name: "700 GSM Yellow-Grey Microfiber Cleaning Towel (Pack of 5)",
-        category: "Microfiber Towels",
-        price: 250,
-        oldPrice: 499,
-        rating: 4.8,
-        note: "700 GSM Dual-Tone | 5 Pieces Detailing Towel Set",
-        specs: "700 GSM yellow-grey plush microfiber cloth set (5 pieces). High water absorption with reinforced edges. Delivery charge extra.",
-        emoji: "🟨",
-        images: []
-      },
-      {
-        id: 6,
-        name: "Bubblesoft Ultra-Plush Microfiber Towel (Pack of 5)",
-        category: "Microfiber Towels",
-        price: 250,
-        oldPrice: 499,
-        rating: 4.8,
-        note: "Ultra-Soft Lint-Free | 5 Pieces Multipurpose Towel",
-        specs: "Bubblesoft microfiber cleaning cloths (5 pieces) gentle on paintwork, screens, mirrors, and furniture. Delivery charge extra.",
-        emoji: "🫧",
-        images: []
-      },
-      {
-        id: 7,
-        name: "Anjani Master Square 5-Blade Push Chopper",
-        category: "5-Blade Choppers",
-        price: 149,
-        oldPrice: 299,
-        rating: 4.7,
-        note: "5 Stainless Steel Blades | Easy Push Action",
-        specs: "Square body manual push chopper with 5 sharp stainless steel blades for fast chopping of onions, tomatoes, and vegetables. Delivery charge extra.",
-        emoji: "🔪",
-        images: []
-      },
-      {
-        id: 8,
-        name: "Master Round 5-Blade Vegetable Push Chopper",
-        category: "5-Blade Choppers",
-        price: 149,
-        oldPrice: 299,
-        rating: 4.6,
-        note: "5 Sharp Blades | Quick Onion & Salad Cutter",
-        specs: "Round push-action vegetable chopper equipped with 5 stainless steel blades and anti-slip base. Delivery charge extra.",
-        emoji: "🥗",
-        images: []
-      },
-      {
-        id: 9,
-        name: "Instant 5-Blade Push Vegetable Chopper",
-        category: "5-Blade Choppers",
-        price: 149,
-        oldPrice: 299,
-        rating: 4.6,
-        note: "5-Blade Heavy Duty Kitchen Chopper",
-        specs: "Compact instant push chopper with 5 rust-resistant blades for effortless daily kitchen prep. Delivery charge extra.",
-        emoji: "🧅",
-        images: []
-      },
-      {
-        id: 10,
-        name: "5-Blade Manual Pull Vegetable Chopper (Large)",
-        category: "5-Blade Choppers",
-        price: 299,
-        oldPrice: 499,
-        rating: 4.8,
-        note: "5 Blades | Strong Pull Cord & Unbreakable Bowl",
-        specs: "Large-capacity manual pull chopper featuring 5 stainless steel blades and smooth nylon pull cord. Delivery charge extra.",
-        emoji: "🥬",
-        images: []
-      }
-    ];
-
-    const categories = [
-      "All",
-      "Microfiber Towels",
-      "5-Blade Choppers"
-    ];
-
-    let selectedCategory = "All";
-    let searchText = "";
-
-    function getCart() {
-      try {
-        return JSON.parse(localStorage.getItem("ganpatiCart") || "{}");
-      } catch {
-        return {};
-      }
-    }
-
-    function saveCart(cart) {
-      localStorage.setItem("ganpatiCart", JSON.stringify(cart));
-    }
-
-    function formatPrice(value) {
-      return "₹" + Number(value).toLocaleString("en-IN");
-    }
-
-    function getDiscount(current, old) {
-      return Math.round(((old - current) / old) * 100);
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById("toast");
-      toast.textContent = msg;
-      toast.classList.add("show");
-      clearTimeout(window.toastTimer);
-      window.toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
-    }
-
-    function updateCartCount() {
-      const cart = getCart();
-      const total = Object.values(cart).reduce((sum, qty) => sum + Number(qty || 0), 0);
-      document.getElementById("cartCount").textContent = total;
-    }
-
-    function renderCategoryNav() {
-      const nav = document.getElementById("categoryNav");
-      nav.innerHTML = categories.map(cat => `
-        <button type="button" class="nav-item ${selectedCategory === cat ? 'active' : ''}" data-category="${cat}">
-          ${cat === "All" ? "All Products" : cat}
-        </button>
-      `).join("");
-
-      nav.querySelectorAll("[data-category]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          selectedCategory = btn.dataset.category;
-          renderCategoryNav();
-          renderProducts();
-        });
-      });
-    }
-
-    function renderCategoryGrid() {
-      const grid = document.getElementById("categoryGrid");
-      grid.innerHTML = categories.map(cat => `
-        <button type="button" class="category-card" data-category="${cat}">
-          <span class="category-emoji">${getEmojiForCategory(cat)}</span>
-          <span>${cat === "All" ? "All Products" : cat}</span>
-        </button>
-      `).join("");
-
-      grid.querySelectorAll("[data-category]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          selectedCategory = btn.dataset.category;
-          renderCategoryNav();
-          renderProducts();
-          document.getElementById("productsSection").scrollIntoView({ behavior: "smooth" });
-        });
-      });
-    }
-
-    function getEmojiForCategory(cat) {
-      const map = {
-        "All": "🛍️",
-        "Microfiber Towels": "🧽",
-        "5-Blade Choppers": "🔪"
-      };
-      return map[cat] || "✨";
-    }
-
-    function renderProducts() {
-      const filtered = products.filter(product => {
-        const catMatch = selectedCategory === "All" || product.category === selectedCategory;
-        const text = (product.name + " " + product.category + " " + (product.note || "")).toLowerCase();
-        const searchMatch = text.includes(searchText.toLowerCase());
-        return catMatch && searchMatch;
-      });
-
-      document.getElementById("resultCount").textContent = filtered.length + " products";
-
-      const grid = document.getElementById("productGrid");
-      if (!filtered.length) {
-        grid.innerHTML = '<div class="empty-state">😕 No products found. Try another keyword or category.</div>';
-        return;
-      }
-
-      grid.innerHTML = filtered.map(product => {
-        const discount = getDiscount(product.price, product.oldPrice);
-        const hasImages = product.images && product.images.length > 0;
-        const mediaHtml = hasImages
-          ? `<img src="${product.images[0]}" alt="${product.name}" loading="lazy" />`
-          : `<span>${product.emoji}</span>`;
-        const photoCountBadge = hasImages && product.images.length > 1
-          ? `<span class="photo-badge">📷 ${product.images.length} Photos</span>`
-          : "";
-
-        return `
-          <article class="product-card">
-            <div class="product-image" data-open="${product.id}">
-              <span class="product-promo">${discount}% OFF</span>
-              ${mediaHtml}
-              ${photoCountBadge}
-            </div>
-            <div class="product-body">
-              <div class="product-category">${product.category}</div>
-              <div class="product-name" data-open="${product.id}">${product.name}</div>
-              <div class="product-note">${product.note || ""}</div>
-              <div class="rating">★ ${product.rating} | + Delivery Charge</div>
-              <div class="price-row">
-                <span class="current-price">${formatPrice(product.price)}</span>
-                <span class="old-price">${formatPrice(product.oldPrice)}</span>
-                <span class="discount">${discount}% off</span>
-              </div>
-              <div class="card-actions">
-                <button type="button" class="add-cart-btn" data-add="${product.id}">🛒 Add to Cart</button>
-                <button type="button" class="view-photos-btn" data-open="${product.id}">👁️ View Details & Photos</button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-
-      document.querySelectorAll("[data-add]").forEach(button => {
-        button.addEventListener("click", () => addToCart(Number(button.dataset.add)));
-      });
-
-      document.querySelectorAll("[data-open]").forEach(el => {
-        el.addEventListener("click", () => openGallery(Number(el.dataset.open)));
-      });
-    }
-
-    function openGallery(id) {
-      const product = products.find(p => p.id === id);
-      if (!product) return;
-
-      document.getElementById("modalTitle").textContent = product.name;
-      document.getElementById("modalDesc").textContent = product.specs || product.note || "";
-
-      const discount = getDiscount(product.price, product.oldPrice);
-      document.getElementById("modalPriceRow").innerHTML = `
-        <span class="current-price">${formatPrice(product.price)}</span>
-        <span class="old-price">${formatPrice(product.oldPrice)}</span>
-        <span class="discount">${discount}% off (+ Delivery Charge)</span>
-      `;
-
-      const mainImgBox = document.getElementById("modalMainImg");
-      const thumbsBox = document.getElementById("modalThumbs");
-
-      if (product.images && product.images.length > 0) {
-        mainImgBox.innerHTML = `<img src="${product.images[0]}" alt="${product.name}" />`;
-        thumbsBox.innerHTML = product.images.map((src, idx) => `
-          <button type="button" class="modal-thumb ${idx === 0 ? 'active' : ''}" data-src="${src}">
-            <img src="${src}" alt="Photo ${idx + 1}" />
-          </button>
-        `).join("");
-
-        thumbsBox.querySelectorAll(".modal-thumb").forEach(btn => {
-          btn.addEventListener("click", () => {
-            thumbsBox.querySelectorAll(".modal-thumb").forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
-            mainImgBox.innerHTML = `<img src="${btn.dataset.src}" alt="${product.name}" />`;
-          });
-        });
-      } else {
-        mainImgBox.innerHTML = `<span>${product.emoji}</span>`;
-        thumbsBox.innerHTML = "";
-      }
-
-      const addBtn = document.getElementById("modalAddBtn");
-      addBtn.onclick = () => {
-        addToCart(product.id);
-        document.getElementById("galleryOverlay").classList.remove("open");
-      };
-
-      document.getElementById("galleryOverlay").classList.add("open");
-    }
-
-    function addToCart(id) {
-      const cart = getCart();
-      cart[id] = (Number(cart[id]) || 0) + 1;
-      saveCart(cart);
-      updateCartCount();
-      showToast("Product added to cart!");
-    }
-
-    function orderOnWhatsApp() {
-      const cart = getCart();
-      const entries = Object.entries(cart).filter(([, qty]) => Number(qty) > 0);
-      if (!entries.length) return;
-
-      let subtotal = 0;
-      let lines = ["*New Order - Ganpati Traders*", ""];
-
-      entries.forEach(([id, qty], index) => {
-        const product = products.find(item => item.id === Number(id));
-        if (!product) return;
-        const itemTotal = product.price * qty;
-        subtotal += itemTotal;
-        lines.push(`${index + 1}. ${product.name}`);
-        lines.push(`   Qty: ${qty} x ${formatPrice(product.price)} = ${formatPrice(itemTotal)}`);
-      });
-
-      lines.push("");
-      lines.push(`*Subtotal:* ${formatPrice(subtotal)} (+ Delivery Charge)`);
-      lines.push("Please confirm my order and share delivery details.");
-
-      const message = encodeURIComponent(lines.join("\n"));
-      window.open(`https://wa.me/919310833172?text=${message}`, "_blank", "noopener");
-    }
-
-    function renderCart() {
-      const cart = getCart();
-      const entries = Object.entries(cart).filter(([, qty]) => Number(qty) > 0);
-
-      const itemsBox = document.getElementById("cartItems");
-      const totalBox = document.getElementById("cartTotal");
-
-      if (!entries.length) {
-        itemsBox.innerHTML = '<div class="cart-empty">🛒<br><br>Your cart is empty.</div>';
-        totalBox.innerHTML = "";
-        return;
-      }
-
-      let subtotal = 0;
-
-      itemsBox.innerHTML = entries.map(([id, qty]) => {
-        const product = products.find(item => item.id === Number(id));
-        if (!product) return "";
-        subtotal += product.price * qty;
-
-        const thumbHtml = (product.images && product.images.length > 0)
-          ? `<img src="${product.images[0]}" alt="${product.name}" />`
-          : product.emoji;
-
-        return `
-          <div class="cart-item">
-            <div class="cart-thumb">${thumbHtml}</div>
-            <div>
-              <div class="cart-item-name">${product.name}</div>
-              <div class="cart-item-price">${formatPrice(product.price)} each</div>
-              <div class="qty-row">
-                <button type="button" data-action="minus" data-id="${product.id}">−</button>
-                <span>${qty}</span>
-                <button type="button" data-action="plus" data-id="${product.id}">+</button>
-                <button type="button" class="remove-btn" data-action="remove" data-id="${product.id}">Remove</button>
-              </div>
-            </div>
-            <strong>${formatPrice(product.price * qty)}</strong>
-          </div>
-        `;
-      }).join("");
-
-      totalBox.innerHTML = `
-        <div class="total-line">
-          <span>Subtotal</span>
-          <span>${formatPrice(subtotal)}</span>
-        </div>
-        <div class="delivery-note">* Delivery charge extra as per location</div>
-        <button type="button" class="checkout-btn" id="checkoutBtn">💬 Order on WhatsApp</button>
-      `;
-
-      document.querySelectorAll("[data-action='plus']").forEach(btn => {
-        btn.addEventListener("click", () => updateQuantity(Number(btn.dataset.id), 1));
-      });
-
-      document.querySelectorAll("[data-action='minus']").forEach(btn => {
-        btn.addEventListener("click", () => updateQuantity(Number(btn.dataset.id), -1));
-      });
-
-      document.querySelectorAll("[data-action='remove']").forEach(btn => {
-        btn.addEventListener("click", () => removeOne(Number(btn.dataset.id)));
-      });
-
-      document.getElementById("checkoutBtn").addEventListener("click", orderOnWhatsApp);
-    }
-
-    function updateQuantity(id, delta) {
-      const cart = getCart();
-      const current = Number(cart[id]) || 0;
-      const next = current + delta;
-
-      if (next <= 0) {
-        delete cart[id];
-      } else {
-        cart[id] = next;
-      }
-
-      saveCart(cart);
-      updateCartCount();
-      renderCart();
-    }
-
-    function removeOne(id) {
-      const cart = getCart();
-      delete cart[id];
-      saveCart(cart);
-      updateCartCount();
-      renderCart();
-      showToast("Product removed from cart.");
-    }
-
-    document.getElementById("searchForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      searchText = document.getElementById("searchInput").value.trim();
-      renderProducts();
-      document.getElementById("productsSection").scrollIntoView({ behavior: "smooth" });
-    });
-
-    document.getElementById("openCartBtn").addEventListener("click", () => {
-      renderCart();
-      document.getElementById("cartOverlay").classList.add("open");
-    });
-
-    document.getElementById("closeCartBtn").addEventListener("click", () => {
-      document.getElementById("cartOverlay").classList.remove("open");
-    });
-
-    document.getElementById("cartOverlay").addEventListener("click", (e) => {
-      if (e.target === document.getElementById("cartOverlay")) {
-        document.getElementById("cartOverlay").classList.remove("open");
-      }
-    });
-
-    document.getElementById("closeGalleryBtn").addEventListener("click", () => {
-      document.getElementById("galleryOverlay").classList.remove("open");
-    });
-
-    document.getElementById("galleryOverlay").addEventListener("click", (e) => {
-      if (e.target === document.getElementById("galleryOverlay")) {
-        document.getElementById("galleryOverlay").classList.remove("open");
-      }
-    });
-
-    document.getElementById("shopNowBtn").addEventListener("click", () => {
-      document.getElementById("productsSection").scrollIntoView({ behavior: "smooth" });
-    });
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    renderCategoryNav();
-    renderCategoryGrid();
-    renderProducts();
-    updateCartCount();
-  </script>
-</body>
-</html>
+    :root {
+      --fk-blue: #2874f0;
+      --fk-blue-dark: #1d5ec9;
+      --fk-yellow: #ffe500;
+      --fk-orange: #fb641b;
+      --fk-amber: #ff9f00;
+      --fk-green: #388e3c;
+      --bg: #f1f3f6;
+      --white: #ffffff;
+      --text: #212121;
+      --muted: #878787;
+      --border: #e0e0e0;
+      --shadow: 0 2px 4px rgba(0,0,0,.08);
+      --shadow-hover: 0 6px 16px rgba(0,0,0,.14);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    a { text-decoration: none; color: inherit; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    img { max-width: 100%; display: block; }
+
+    /* Flipkart Top Header */
+    .fk-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--fk-blue);
+      color: var(--white);
+      box-shadow: 0 2px 6px rgba(0,0,0,.15);
+    }
+
+    .container {
+      width: min(1280px, calc(100% - 24px));
+      margin: 0 auto;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: var(--white);
+      color: var(--fk-blue);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 18px;
+      overflow: hidden;
+      box-shadow: 0 2px 5px rgba(0,0,0,.15);
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-text-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-style: italic;
+      color: #f0f0f0;
+      margin-top: 2px;
+    }
+
+    .brand-sub span {
+      color: var(--fk-yellow);
+      font-weight: 700;
+    }
+
+    .search-bar {
+      flex: 1;
+      max-width: 580px;
+      display: flex;
+      align-items: center;
+      background: var(--white);
+      border-radius: 2px;
+      height: 38px;
+      box-shadow: 0 2px 4px rgba(0,0,0,.12);
+      overflow: hidden;
+    }
+
+    .search-bar input {
+      flex: 1;
+      border: 0;
+      outline: none;
+      padding: 0 14px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .search-bar button {
+      border: 0;
+      background: var(--white);
+      color: var(--fk-blue);
+      padding: 0 14px;
+      height: 100%;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-left: auto;
+    }
+
+    .wa-header-btn {
+      background: var(--white);
+      color: var(--fk-blue);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 7px 18px;
+      border-radius: 2px;
+      border: 0;
+      white-space: nowrap;
+    }
+
+    .cart-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: 0;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 15px;
+      position: relative;
+      padding: 6px 8px;
+    }
+
+    .cart-badge {
+      background: var(--fk-orange);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 800;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      padding: 0 5px;
+      border: 1px solid var(--white);
+    }
+
+    /* Category Bar (Flipkart Style) */
+    .cat-strip {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgba(0,0,0,.05);
+    }
+
+    .cat-strip-inner {
+      display: flex;
+      justify-content: space-around;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 12px 0;
+    }
+
+    .cat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: 0;
+      min-width: 110px;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: color .15s;
+    }
+
+    .cat-item:hover,
+    .cat-item.active {
+      color: var(--fk-blue);
+    }
+
+    .cat-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #eef4ff;
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      border: 1px solid #d6e4ff;
+    }
+
+    .cat-item.active .cat-icon {
+      background: var(--fk-blue);
+      color: var(--white);
+    }
+
+    /* Welcome Hero Banner */
+    .hero-wrap {
+      margin-top: 12px;
+    }
+
+    .fk-banner {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+      background: linear-gradient(105deg, #174ea6 0%, #2874f0 55%, #4d90fe 100%);
+      color: var(--white);
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .fk-banner::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: rgba(255, 229, 0, 0.14);
+      pointer-events: none;
+    }
+
+    .banner-left {
+      max-width: 620px;
+      z-index: 1;
+    }
+
+    .welcome-pill {
+      display: inline-block;
+      background: var(--fk-yellow);
+      color: #111;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 2px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 10px;
+    }
+
+    .banner-left h1 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .banner-left p {
+      margin: 0 0 18px;
+      font-size: 15px;
+      color: #eef4ff;
+      line-height: 1.5;
+    }
+
+    .banner-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-yellow {
+      background: var(--fk-yellow);
+      color: #111;
+      border: 0;
+      padding: 11px 22px;
+      font-weight: 800;
+      font-size: 14px;
+      border-radius: 2px;
+      box-shadow: 0 2px 4px rgba(0,0,0,.15);
+    }
+
+    .btn-white-outline {
+      background: rgba(255,255,255,.14);
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,.45);
+      padding: 11px 20px;
+      font-weight: 700;
+      font-size: 14px;
+      border-radius: 2px;
+    }
+
+    .banner-right {
+      z-index: 1;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .banner-card {
+      width: 210px;
+      height: 170px;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      backdrop-filter: blur(4px);
+    }
+
+    .banner-card-icon {
+      font-size: 56px;
+      margin-bottom: 6px;
+    }
+
+    .banner-card span {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--fk-yellow);
+    }
+
+    /* Main Store Layout: Sidebar + Product Listing */
+    .store-layout {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 14px;
+      margin-top: 14px;
+      margin-bottom: 40px;
+      align-items: start;
+    }
+
+    .sidebar {
+      background: var(--white);
+      border-radius: 2px;
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+
+    .sidebar-title {
+      font-size: 17px;
+      font-weight: 700;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin: 0 0 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .reset-link {
+      font-size: 12px;
+      color: var(--fk-blue);
+      background: none;
+      border: 0;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .filter-group {
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .filter-group:last-child {
+      border-bottom: 0;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .filter-heading {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 10px;
+      letter-spacing: .4px;
+    }
+
+    .filter-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      color: #333;
+    }
+
+    .filter-option input {
+      accent-color: var(--fk-blue);
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Product Area */
+    .products-panel {
+      background: var(--white);
+      border-radius: 2px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .panel-title-wrap h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      display: inline;
+    }
+
+    .panel-count {
+      font-size: 12px;
+      color: var(--muted);
+      margin-left: 8px;
+    }
+
+    .sort-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+    }
+
+    .sort-bar span {
+      font-weight: 700;
+    }
+
+    .sort-btn {
+      background: none;
+      border: 0;
+      padding: 4px 2px;
+      color: var(--text);
+      border-bottom: 2px solid transparent;
+      font-weight: 500;
+    }
+
+    .sort-btn.active {
+      color: var(--fk-blue);
+      border-bottom-color: var(--fk-blue);
+      font-weight: 700;
+    }
+
+    .fk-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .fk-card {
+      border-right: 1px solid #f0f0f0;
+      border-bottom: 1px solid #f0f0f0;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      background: var(--white);
+      transition: box-shadow .2s ease;
+      position: relative;
+    }
+
+    .fk-card:hover {
+      box-shadow: var(--shadow-hover);
+      z-index: 2;
+    }
+
+    .fk-img-box {
+      height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fafafa;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+      font-size: 74px;
+    }
+
+    .fk-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform .2s ease;
+    }
+
+    .fk-card:hover .fk-img-box img {
+      transform: scale(1.04);
+    }
+
+    .photo-pill {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(33,33,33,.78);
+      color: #fff;
+      font-size: 10px;
+      padding: 3px 7px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .fk-cat-tag {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .fk-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.38;
+      margin: 0 0 6px;
+      min-height: 38px;
+      cursor: pointer;
+    }
+
+    .fk-title:hover {
+      color: var(--fk-blue);
+    }
+
+    .fk-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .rating-pill {
+      background: var(--fk-green);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .assured-badge {
+      background: #e8f0fe;
+      color: var(--fk-blue);
+      border: 1px solid #bfd6ff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-style: italic;
+    }
+
+    .fk-price-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .fk-price {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .fk-old-price {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .fk-discount {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--fk-green);
+    }
+
+    .fk-delivery {
+      font-size: 11px;
+      color: #555;
+      margin-bottom: 12px;
+    }
+
+    .fk-btn-group {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .btn-add-cart {
+      background: var(--fk-amber);
+      color: var(--white);
+      border: 0;
+      padding: 9px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 2px;
+      text-transform: uppercase;
+    }
+
+    .btn-buy-now {
+      background: var(--fk-orange);
+      color: var(--white);
+      border: 0;
+      padding: 9px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 2px;
+      text-transform: uppercase;
+    }
+
+    .empty-box {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 50px 20px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .fk-footer {
+      background: #172337;
+      color: var(--white);
+      padding: 32px 0 22px;
+      font-size: 13px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #2b394f;
+    }
+
+    .footer-heading {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .fk-footer p, .fk-footer a {
+      color: #e2e8f0;
+      line-height: 1.7;
+      margin: 4px 0;
+      display: block;
+    }
+
+    .footer-bottom {
+      padding-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: #cbd5e1;
+      font-size: 12px;
+    }
+
+    /* Overlay & Drawers */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background
