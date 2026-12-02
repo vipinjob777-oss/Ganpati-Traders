@@ -217,6 +217,15 @@
       box-shadow:var(--shadow);
     }
 
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at 75% 20%, rgba(255,255,255,.22), transparent 18%),
+        radial-gradient(circle at 80% 85%, rgba(255,255,255,.08), transparent 25%);
+    }
+
     .hero-content, .hero-art{
       position:relative;
       z-index:1;
@@ -1155,7 +1164,7 @@
         const hasImgs = product.images && product.images.length > 0;
         const idx = hasImgs ? ((slideMap[product.id] || 0) % product.images.length) : 0;
         const visualHtml = hasImgs
-          ? `<img src="${product.images[idx]}" alt="${product.name}" />`
+          ? `<img src="${product.images[idx]}" alt="${product.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'" /><span style="display:none">${product.emoji}</span>`
           : `<span>${product.emoji}</span>`;
 
         const slideControls = hasImgs && product.images.length > 1
@@ -1230,7 +1239,7 @@
               <button type="button" class="photo-nav next" id="mNext">›</button>
             `
             : "";
-          stage.innerHTML = `<img src="${p.images[mIdx]}" alt="${p.name}" />${btns}`;
+          stage.innerHTML = `<img src="${p.images[mIdx]}" alt="${p.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'" /><span style="display:none;font-size:88px">${p.emoji}</span>${btns}`;
           thumbs.innerHTML = p.images.map((src, i) => `
             <button type="button" class="thumb-item ${i === mIdx ? 'active' : ''}" data-i="${i}">
               <img src="${src}" alt="Photo ${i + 1}" />
@@ -1318,7 +1327,8 @@
         lines.push(`   Qty: ${qty} x ${formatPrice(product.price)} = ${formatPrice(itemTotal)}`);
       });
 
-      lines.push("", `*Subtotal:* ${formatPrice(subtotal)} (+ Delivery Charge)`);
+      lines.push("");
+      lines.push(`*Subtotal:* ${formatPrice(subtotal)} (+ Delivery Charge)`);
       lines.push("Please confirm my order and share delivery details.");
 
       const message = encodeURIComponent(lines.join("\n"));
@@ -1386,7 +1396,8 @@
 
     function updateQuantity(id, delta) {
       const cart = getCart();
-      const next = (Number(cart[id]) || 0) + delta;
+      const current = Number(cart[id]) || 0;
+      const next = current + delta;
       if (next <= 0) delete cart[id];
       else cart[id] = next;
       saveCart(cart);
