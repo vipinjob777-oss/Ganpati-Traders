@@ -8,7 +8,6 @@
     :root{
       --purple-900:#4c1d95;
       --purple-700:#6d28d9;
-      --purple-500:#8b5cf6;
       --orange-500:#f97316;
       --orange-600:#ea580c;
       --text:#111827;
@@ -51,7 +50,6 @@
       top:0;
       z-index:40;
       background:rgba(255,255,255,.98);
-      backdrop-filter:blur(8px);
       border-bottom:1px solid #f0f0f0;
     }
 
@@ -76,7 +74,6 @@
       background:linear-gradient(135deg,var(--orange-500),var(--purple-700));
       color:#fff;
       font-size:22px;
-      box-shadow:0 8px 18px rgba(109,40,217,.25);
     }
 
     .brand-name{
@@ -220,15 +217,6 @@
       box-shadow:var(--shadow);
     }
 
-    .hero::before{
-      content:"";
-      position:absolute;
-      inset:0;
-      background:
-        radial-gradient(circle at 75% 20%, rgba(255,255,255,.22), transparent 18%),
-        radial-gradient(circle at 80% 85%, rgba(255,255,255,.08), transparent 25%);
-    }
-
     .hero-content, .hero-art{
       position:relative;
       z-index:1;
@@ -287,12 +275,12 @@
     }
 
     .hero-art{
-      width:230px;height:230px;
+      width:220px;height:220px;
       border-radius:50%;
       display:grid;place-items:center;
       background:rgba(255,255,255,.08);
       border:1px solid rgba(255,255,255,.24);
-      font-size:105px;
+      font-size:100px;
       flex-shrink:0;
     }
 
@@ -311,7 +299,6 @@
       border:1px solid var(--line);
       border-radius:16px;
       padding:16px 18px;
-      box-shadow:0 8px 18px rgba(17,24,39,.02);
     }
 
     .feature-icon{
@@ -368,7 +355,7 @@
     }
 
     .category-card{
-      min-height:115px;
+      min-height:110px;
       display:flex;
       flex-direction:column;
       align-items:center;
@@ -379,12 +366,6 @@
       border-radius:18px;
       font-weight:800;
       color:var(--text);
-      transition:transform .18s ease, box-shadow .18s ease;
-    }
-
-    .category-card:hover{
-      transform:translateY(-3px);
-      box-shadow:var(--shadow);
     }
 
     .category-emoji{
@@ -404,12 +385,6 @@
       overflow:hidden;
       display:flex;
       flex-direction:column;
-      transition:transform .18s ease, box-shadow .18s ease;
-    }
-
-    .product-card:hover{
-      transform:translateY(-4px);
-      box-shadow:var(--shadow);
     }
 
     .product-image{
@@ -419,9 +394,9 @@
       display:flex;
       align-items:center;
       justify-content:center;
-      background:#ffffff;
+      background:#fff;
       border-bottom:1px solid #f2f4f7;
-      font-size:82px;
+      font-size:78px;
       cursor:pointer;
       padding:8px;
     }
@@ -527,7 +502,6 @@
     .current-price{
       font-size:21px;
       font-weight:900;
-      letter-spacing:-.04em;
     }
 
     .old-price{
@@ -572,17 +546,6 @@
       padding:10px 8px;
     }
 
-    .empty-state{
-      grid-column:1 / -1;
-      background:#fff;
-      border:1px solid var(--line);
-      border-radius:18px;
-      color:var(--muted);
-      padding:42px 20px;
-      text-align:center;
-      font-weight:700;
-    }
-
     .footer{
       background:#1f1632;
       color:#fff;
@@ -597,23 +560,9 @@
       padding:28px 0 36px;
     }
 
-    .footer h3{
-      margin:0 0 8px;
-      font-size:24px;
-    }
-
-    .footer p{
-      margin:4px 0;
-      color:#d6d1f8;
-      line-height:1.7;
-      font-size:14px;
-    }
-
-    .footer-meta{
-      font-size:13px;
-      color:#d6d1f8;
-      white-space:nowrap;
-    }
+    .footer h3{margin:0 0 8px;font-size:24px}
+    .footer p{margin:4px 0;color:#d6d1f8;line-height:1.7;font-size:14px}
+    .footer-meta{font-size:13px;color:#d6d1f8;white-space:nowrap}
 
     .overlay{
       position:fixed;
@@ -623,9 +572,7 @@
       z-index:60;
     }
 
-    .overlay.open{
-      display:block;
-    }
+    .overlay.open{display:block}
 
     .cart-panel{
       position:absolute;
@@ -647,15 +594,14 @@
       background:#fff;
       border-radius:18px;
       padding:20px;
-      box-shadow:var(--shadow);
     }
 
     .modal-stage{
       position:relative;
-      min-height:320px;
-      max-height:60vh;
+      min-height:300px;
+      max-height:58vh;
       width:100%;
-      background:#ffffff;
+      background:#fff;
       border:1px solid var(--line);
       border-radius:14px;
       display:flex;
@@ -667,7 +613,7 @@
 
     .modal-stage img{
       max-width:100%;
-      max-height:55vh;
+      max-height:54vh;
       width:auto;
       height:auto;
       object-fit:contain;
@@ -681,83 +627,27 @@
     }
 
     .thumb-item{
-      width:62px;
-      height:62px;
+      width:60px;height:60px;
       border-radius:10px;
       border:2px solid var(--line);
       padding:3px;
       background:#fff;
       flex-shrink:0;
-      display:flex;
-      align-items:center;
-      justify-content:center;
+      display:flex;align-items:center;justify-content:center;
     }
 
-    .thumb-item.active{
-      border-color:var(--purple-700);
-    }
+    .thumb-item.active{border-color:var(--purple-700)}
+    .thumb-item img{max-width:100%;max-height:100%;object-fit:contain}
 
-    .thumb-item img{
-      max-width:100%;
-      max-height:100%;
-      width:auto;
-      height:auto;
-      object-fit:contain;
-    }
+    .field-group{margin-bottom:12px}
+    .field-group label{display:block;font-size:12px;font-weight:700;margin-bottom:4px;color:#374151}
+    .field-input{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px}
 
-    .field-group{
-      margin-bottom:12px;
-    }
-
-    .field-group label{
-      display:block;
-      font-size:12px;
-      font-weight:700;
-      margin-bottom:4px;
-      color:#374151;
-    }
-
-    .field-input{
-      width:100%;
-      border:1px solid var(--line);
-      border-radius:10px;
-      padding:9px 12px;
-      font-size:14px;
-    }
-
-    .cart-head{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      margin-bottom:8px;
-    }
-
-    .cart-head h3{
-      margin:0;
-      font-size:24px;
-      letter-spacing:-.04em;
-    }
-
-    .close-btn{
-      width:36px;height:36px;
-      border:0;border-radius:50%;
-      background:#f3f4f6;
-      font-size:24px;
-      color:var(--text);
-    }
-
-    .cart-items{
-      flex:1;
-      overflow-y:auto;
-      margin:12px 0;
-    }
-
-    .cart-empty{
-      text-align:center;
-      color:var(--muted);
-      padding:36px 12px;
-      font-weight:700;
-    }
+    .cart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+    .cart-head h3{margin:0;font-size:24px}
+    .close-btn{width:36px;height:36px;border:0;border-radius:50%;background:#f3f4f6;font-size:24px}
+    .cart-items{flex:1;overflow-y:auto;margin:12px 0}
+    .cart-empty{text-align:center;color:var(--muted);padding:36px 12px;font-weight:700}
 
     .cart-item{
       display:grid;
@@ -771,97 +661,29 @@
     .cart-thumb{
       width:56px;height:56px;
       display:flex;align-items:center;justify-content:center;
-      background:#fff;
-      border:1px solid var(--line);
-      border-radius:12px;
-      font-size:28px;
-      padding:3px;
+      background:#fff;border:1px solid var(--line);border-radius:12px;font-size:28px;padding:3px;
     }
 
-    .cart-thumb img{
-      max-width:100%;
-      max-height:100%;
-      width:auto;
-      height:auto;
-      object-fit:contain;
-    }
+    .cart-thumb img{max-width:100%;max-height:100%;object-fit:contain}
+    .cart-item-name{font-size:13px;font-weight:800;margin-bottom:4px}
+    .cart-item-price{color:var(--muted);font-size:11px}
 
-    .cart-item-name{
-      font-size:13px;
-      font-weight:800;
-      margin-bottom:4px;
-    }
+    .qty-row{display:flex;align-items:center;gap:8px;margin-top:7px}
+    .qty-row button{width:24px;height:24px;border:1px solid var(--line);border-radius:7px;background:#fff;font-weight:800}
+    .remove-btn{border:0 !important;background:transparent !important;color:#dc2626;font-size:10px;font-weight:700;margin-left:4px}
 
-    .cart-item-price{
-      color:var(--muted);
-      font-size:11px;
-    }
-
-    .qty-row{
-      display:flex;
-      align-items:center;
-      gap:8px;
-      margin-top:7px;
-    }
-
-    .qty-row button{
-      width:24px;height:24px;border:1px solid var(--line);
-      border-radius:7px;background:#fff;
-      font-weight:800;
-    }
-
-    .remove-btn{
-      border:0 !important;
-      background:transparent !important;
-      color:#dc2626;
-      font-size:10px;
-      font-weight:700;
-      margin-left:4px;
-    }
-
-    .cart-total{
-      border-top:1px solid var(--line);
-      padding-top:16px;
-    }
-
-    .total-line{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      font-weight:900;
-      margin-bottom:12px;
-    }
-
-    .checkout-btn{
-      width:100%;
-      border:0;
-      border-radius:10px;
-      background:linear-gradient(135deg,var(--orange-500),var(--orange-600));
-      color:#fff;
-      font-weight:900;
-      padding:13px 16px;
-    }
+    .cart-total{border-top:1px solid var(--line);padding-top:16px}
+    .total-line{display:flex;justify-content:space-between;align-items:center;font-weight:900;margin-bottom:12px}
+    .checkout-btn{width:100%;border:0;border-radius:10px;background:linear-gradient(135deg,var(--orange-500),var(--orange-600));color:#fff;font-weight:900;padding:13px 16px}
 
     .toast{
-      position:fixed;
-      left:50%;
-      bottom:18px;
+      position:fixed;left:50%;bottom:18px;
       transform:translateX(-50%) translateY(10px);
-      background:rgba(17,24,39,.94);
-      color:#fff;
-      padding:11px 14px;
-      border-radius:10px;
-      font-size:13px;
-      opacity:0;
-      transition:.2s ease;
-      z-index:90;
-      pointer-events:none;
+      background:rgba(17,24,39,.94);color:#fff;
+      padding:11px 14px;border-radius:10px;font-size:13px;
+      opacity:0;transition:.2s ease;z-index:90;pointer-events:none;
     }
-
-    .toast.show{
-      opacity:1;
-      transform:translateX(-50%) translateY(0);
-    }
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
     @media (max-width:980px){
       .header-inner{flex-wrap:wrap}
@@ -870,18 +692,10 @@
     }
 
     @media (max-width:700px){
-      .hero{
-        flex-direction:column;
-        align-items:flex-start;
-        padding:25px 20px;
-      }
-      .hero-art{
-        width:180px;height:180px;
-        font-size:82px;
-      }
+      .hero{flex-direction:column;align-items:flex-start;padding:25px 20px}
+      .hero-art{width:160px;height:160px;font-size:70px}
       .feature-row{grid-template-columns:1fr}
       .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
       .footer-inner{flex-direction:column;align-items:flex-start}
     }
 
@@ -896,7 +710,7 @@
   </style>
 </head>
 <body>
-  <div class="topbar">🎉 Welcome to Ganpati Traders — special deals and fast delivery</div>
+  <div class="topbar">🎉 Welcome to Ganpati Traders — 5-Blade Choppers & Microfiber Towels</div>
 
   <header class="header">
     <div class="container header-inner">
@@ -934,13 +748,13 @@
         <div class="hero-content">
           <span class="hero-badge">Official Store</span>
           <h1>Welcome to<br>Ganpati Traders</h1>
-          <p>5-Blade Vegetable Push & Pull Choppers aur 600–800 GSM Microfiber Cleaning Towels — seedhe WhatsApp par order karein.</p>
+          <p>Vegetable Push Chopper, 5-Blade Choppers aur Microfiber Cleaning Towels — seedhe WhatsApp par order karein.</p>
           <div class="hero-actions">
             <button class="primary-btn" id="shopNowBtn" type="button">Shop Now</button>
-            <a class="secondary-btn" href="https://wa.me/919310833172?text=Hello%20Ganpati%20Traders,%20mujhe%20products%20ki%20jankari%20chahiye." target="_blank" rel="noopener">💬 WhatsApp: 9310833172</a>
+            <a class="secondary-btn" href="https://wa.me/919310833172?text=Hello%20Ganpati%20Traders,%20mujhe%20chopper%20aur%20towel%20ki%20jankari%20chahiye." target="_blank" rel="noopener">💬 WhatsApp: 9310833172</a>
           </div>
         </div>
-        <div class="hero-art" aria-hidden="true">🛍️</div>
+        <div class="hero-art" aria-hidden="true">🔪</div>
       </section>
 
       <section class="feature-row" aria-label="Benefits">
@@ -948,23 +762,23 @@
           <div class="feature-icon">🚚</div>
           <div>
             <span class="feature-title">Fast Delivery</span>
-            <span class="feature-text">Quick doorstep dispatch</span>
+            <span class="feature-text">Delivery charge extra as applicable</span>
           </div>
         </div>
 
         <div class="feature-box">
-          <div class="feature-icon">💳</div>
+          <div class="feature-icon">🔐</div>
           <div>
-            <span class="feature-title">Easy WhatsApp Order</span>
-            <span class="feature-text">Direct confirmation on 9310833172</span>
+            <span class="feature-title">Login Required</span>
+            <span class="feature-text">Login to add items & place order</span>
           </div>
         </div>
 
         <div class="feature-box">
-          <div class="feature-icon">🛎️</div>
+          <div class="feature-icon">💬</div>
           <div>
-            <span class="feature-title">Support</span>
-            <span class="feature-text">Friendly customer care</span>
+            <span class="feature-title">WhatsApp Order</span>
+            <span class="feature-text">Direct order on 9310833172</span>
           </div>
         </div>
       </section>
@@ -972,7 +786,7 @@
       <div class="section-head">
         <div>
           <h2>Categories</h2>
-          <p>Choose what fits your needs</p>
+          <p>Choose a category</p>
         </div>
       </div>
 
@@ -980,8 +794,8 @@
 
       <div class="section-head" id="productsSection">
         <div>
-          <h2>Popular Products</h2>
-          <p>Click on photo to view full size | Delivery charge extra</p>
+          <h2>Chopper & Towel Listings</h2>
+          <p>Click photo to open full view | + Delivery charge extra</p>
         </div>
         <span class="section-meta" id="resultCount">0 products</span>
       </div>
@@ -994,14 +808,14 @@
     <div class="container footer-inner">
       <div>
         <h3>Ganpati Traders</h3>
-        <p>Your trusted shopping destination for 5-Blade Vegetable Choppers & High-GSM Microfiber Towels.</p>
-        <p>📞 Contact: <a href="tel:9310833172">9310833172</a></p>
+        <p>5-Blade Vegetable Push Choppers & High-GSM Microfiber Cleaning Towels.</p>
+        <p>📞 Contact / WhatsApp: <a href="tel:9310833172">9310833172</a></p>
       </div>
       <div class="footer-meta">© <span id="year"></span> Ganpati Traders</div>
     </div>
   </footer>
 
-  <!-- Login Modal (Mandatory before Add to Cart / Buy Now) -->
+  <!-- Login Modal -->
   <div class="overlay" id="loginOverlay">
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
       <div class="cart-head">
@@ -1012,11 +826,11 @@
     </div>
   </div>
 
-  <!-- Photo Gallery Modal -->
+  <!-- Photo Modal -->
   <div class="overlay" id="photoOverlay">
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
       <div class="cart-head">
-        <h3 id="photoModalTitle" style="font-size:18px;margin:0">Product Photos</h3>
+        <h3 id="photoModalTitle" style="font-size:18px;margin:0">Product Photo</h3>
         <button class="close-btn" id="closePhotoBtn" type="button" aria-label="Close photos">×</button>
       </div>
       <div class="modal-stage" id="modalStage"></div>
@@ -1054,7 +868,7 @@
         category: "5-Blade Choppers",
         price: 249,
         oldPrice: 499,
-        rating: 4.8,
+        rating: 4.9,
         emoji: "🔪",
         images: [
           "https://i.ibb.co/HLXM1Jj6/51-Xq-BJmc0-EL-SL1080.jpg",
@@ -1068,7 +882,7 @@
       {
         id: 2,
         name: "Anjani Master Square 5-Blade Push Chopper",
-        tagline: "Square 5-Blade Push Chopper",
+        tagline: "Vegetable push chopper",
         category: "5-Blade Choppers",
         price: 149,
         oldPrice: 299,
@@ -1079,7 +893,7 @@
       {
         id: 3,
         name: "Master Round 5-Blade Vegetable Push Chopper",
-        tagline: "Round 5-Blade Push Chopper",
+        tagline: "Vegetable push chopper",
         category: "5-Blade Choppers",
         price: 149,
         oldPrice: 299,
@@ -1090,7 +904,7 @@
       {
         id: 4,
         name: "Instant 5-Blade Push Vegetable Chopper",
-        tagline: "Instant Push Chopper",
+        tagline: "Vegetable push chopper",
         category: "5-Blade Choppers",
         price: 149,
         oldPrice: 299,
@@ -1101,7 +915,7 @@
       {
         id: 5,
         name: "5-Blade Manual Pull Vegetable Chopper (Large)",
-        tagline: "Large 5-Blade Pull Chopper",
+        tagline: "5-Blade Pull Chopper",
         category: "5-Blade Choppers",
         price: 299,
         oldPrice: 499,
@@ -1112,7 +926,7 @@
       {
         id: 6,
         name: "600 GSM Microfiber Cleaning Cloth (1 Piece)",
-        tagline: "Single Piece Cleaning Cloth",
+        tagline: "Single Piece Towel",
         category: "Microfiber Towels",
         price: 69,
         oldPrice: 129,
@@ -1123,7 +937,7 @@
       {
         id: 7,
         name: "600 GSM Microfiber Cleaning Cloth (Pack of 3)",
-        tagline: "3 Pieces Combo Pack",
+        tagline: "3 Pieces Combo",
         category: "Microfiber Towels",
         price: 199,
         oldPrice: 349,
@@ -1134,7 +948,7 @@
       {
         id: 8,
         name: "600 GSM Microfiber Cleaning Cloth (Pack of 5)",
-        tagline: "5 Pieces Value Pack",
+        tagline: "5 Pieces Pack",
         category: "Microfiber Towels",
         price: 249,
         oldPrice: 499,
@@ -1144,8 +958,8 @@
       },
       {
         id: 9,
-        name: "800 GSM Dual-Sided Microfiber Towel (Pack of 5)",
-        tagline: "Extra Thick 800 GSM (5 Pcs)",
+        name: "800 GSM Microfiber Cleaning Towel (Pack of 5)",
+        tagline: "5 Pieces Pack (+ Delivery)",
         category: "Microfiber Towels",
         price: 250,
         oldPrice: 549,
@@ -1155,12 +969,7 @@
       }
     ];
 
-    const categories = [
-      "All",
-      "5-Blade Choppers",
-      "Microfiber Towels"
-    ];
-
+    const categories = ["All", "5-Blade Choppers", "Microfiber Towels"];
     let selectedCategory = "All";
     let searchText = "";
     let pendingAction = null;
@@ -1250,11 +1059,8 @@
     }
 
     function getCart() {
-      try {
-        return JSON.parse(localStorage.getItem("ganpatiCart") || "{}");
-      } catch {
-        return {};
-      }
+      try { return JSON.parse(localStorage.getItem("ganpatiCart") || "{}"); }
+      catch { return {}; }
     }
 
     function saveCart(cart) {
@@ -1304,7 +1110,7 @@
       const grid = document.getElementById("categoryGrid");
       grid.innerHTML = categories.map(cat => `
         <button type="button" class="category-card" data-category="${cat}">
-          <span class="category-emoji">${getEmojiForCategory(cat)}</span>
+          <span class="category-emoji">${cat === "All" ? "🛍️" : cat === "5-Blade Choppers" ? "🔪" : "🧽"}</span>
           <span>${cat === "All" ? "All Products" : cat}</span>
         </button>
       `).join("");
@@ -1317,15 +1123,6 @@
           document.getElementById("productsSection").scrollIntoView({ behavior: "smooth" });
         });
       });
-    }
-
-    function getEmojiForCategory(cat) {
-      const map = {
-        "All": "🛍️",
-        "5-Blade Choppers": "🔪",
-        "Microfiber Towels": "🧽"
-      };
-      return map[cat] || "✨";
     }
 
     function changeCardSlide(id, delta, ev) {
@@ -1349,7 +1146,7 @@
 
       const grid = document.getElementById("productGrid");
       if (!filtered.length) {
-        grid.innerHTML = '<div class="empty-state">😕 No products found. Try another keyword or category.</div>';
+        grid.innerHTML = '<div class="empty-state">😕 No products found.</div>';
         return;
       }
 
@@ -1521,8 +1318,7 @@
         lines.push(`   Qty: ${qty} x ${formatPrice(product.price)} = ${formatPrice(itemTotal)}`);
       });
 
-      lines.push("");
-      lines.push(`*Subtotal:* ${formatPrice(subtotal)} (+ Delivery Charge)`);
+      lines.push("", `*Subtotal:* ${formatPrice(subtotal)} (+ Delivery Charge)`);
       lines.push("Please confirm my order and share delivery details.");
 
       const message = encodeURIComponent(lines.join("\n"));
@@ -1532,7 +1328,6 @@
     function renderCart() {
       const cart = getCart();
       const entries = Object.entries(cart).filter(([, qty]) => Number(qty) > 0);
-
       const itemsBox = document.getElementById("cartItems");
       const totalBox = document.getElementById("cartTotal");
 
@@ -1543,7 +1338,6 @@
       }
 
       let subtotal = 0;
-
       itemsBox.innerHTML = entries.map(([id, qty]) => {
         const product = products.find(item => item.id === Number(id));
         if (!product) return "";
@@ -1572,7 +1366,7 @@
 
       totalBox.innerHTML = `
         <div class="total-line">
-          <span>Subtotal</span>
+          <span>Total</span>
           <span>${formatPrice(subtotal)}</span>
         </div>
         <button type="button" class="checkout-btn" id="checkoutBtn">💬 Order on WhatsApp</button>
@@ -1581,29 +1375,20 @@
       document.querySelectorAll("[data-action='plus']").forEach(btn => {
         btn.addEventListener("click", () => updateQuantity(Number(btn.dataset.id), 1));
       });
-
       document.querySelectorAll("[data-action='minus']").forEach(btn => {
         btn.addEventListener("click", () => updateQuantity(Number(btn.dataset.id), -1));
       });
-
       document.querySelectorAll("[data-action='remove']").forEach(btn => {
         btn.addEventListener("click", () => removeOne(Number(btn.dataset.id)));
       });
-
       document.getElementById("checkoutBtn").addEventListener("click", orderOnWhatsApp);
     }
 
     function updateQuantity(id, delta) {
       const cart = getCart();
-      const current = Number(cart[id]) || 0;
-      const next = current + delta;
-
-      if (next <= 0) {
-        delete cart[id];
-      } else {
-        cart[id] = next;
-      }
-
+      const next = (Number(cart[id]) || 0) + delta;
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
       saveCart(cart);
       updateCartCount();
       renderCart();
@@ -1641,25 +1426,14 @@
       renderCart();
       document.getElementById("cartOverlay").classList.add("open");
     });
-
-    document.getElementById("closeCartBtn").addEventListener("click", () => {
-      document.getElementById("cartOverlay").classList.remove("open");
-    });
-
+    document.getElementById("closeCartBtn").addEventListener("click", () => document.getElementById("cartOverlay").classList.remove("open"));
     document.getElementById("cartOverlay").addEventListener("click", (e) => {
-      if (e.target === document.getElementById("cartOverlay")) {
-        document.getElementById("cartOverlay").classList.remove("open");
-      }
+      if (e.target === document.getElementById("cartOverlay")) document.getElementById("cartOverlay").classList.remove("open");
     });
 
-    document.getElementById("closePhotoBtn").addEventListener("click", () => {
-      document.getElementById("photoOverlay").classList.remove("open");
-    });
-
+    document.getElementById("closePhotoBtn").addEventListener("click", () => document.getElementById("photoOverlay").classList.remove("open"));
     document.getElementById("photoOverlay").addEventListener("click", (e) => {
-      if (e.target === document.getElementById("photoOverlay")) {
-        document.getElementById("photoOverlay").classList.remove("open");
-      }
+      if (e.target === document.getElementById("photoOverlay")) document.getElementById("photoOverlay").classList.remove("open");
     });
 
     document.getElementById("shopNowBtn").addEventListener("click", () => {
