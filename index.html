@@ -31,7 +31,7 @@
     a{text-decoration:none;color:inherit}
     button,input{font:inherit}
     button{cursor:pointer}
-    img{max-width:100%;display:block}
+    img{display:block}
 
     .topbar{
       background:var(--purple-900);
@@ -50,7 +50,7 @@
       position:sticky;
       top:0;
       z-index:40;
-      background:rgba(255,255,255,.96);
+      background:rgba(255,255,255,.98);
       backdrop-filter:blur(8px);
       border-bottom:1px solid #f0f0f0;
     }
@@ -66,7 +66,7 @@
       display:flex;
       align-items:center;
       gap:10px;
-      min-width:220px;
+      min-width:210px;
       flex-shrink:0;
     }
 
@@ -95,7 +95,7 @@
 
     .search-wrap{
       flex:1;
-      max-width:650px;
+      max-width:620px;
       margin:0 auto;
     }
 
@@ -131,17 +131,20 @@
     .header-actions{
       display:flex;
       align-items:center;
-      gap:8px;
+      gap:10px;
       margin-left:auto;
       flex-shrink:0;
     }
 
     .login-btn{
-      background:var(--purple-700);
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      background:linear-gradient(135deg,var(--purple-700),var(--purple-900));
       color:#fff;
       border:0;
       border-radius:10px;
-      padding:10px 14px;
+      padding:10px 15px;
       font-weight:800;
       font-size:13px;
       white-space:nowrap;
@@ -409,34 +412,40 @@
       box-shadow:var(--shadow);
     }
 
+    /* Full photo visible without cutting */
     .product-image{
       position:relative;
-      height:190px;
-      display:grid;place-items:center;
-      background:linear-gradient(135deg,#f5e8ff,#fff7ed);
+      height:210px;
+      width:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:#ffffff;
+      border-bottom:1px solid #f2f4f7;
       font-size:82px;
-      overflow:hidden;
       cursor:pointer;
+      padding:8px;
     }
 
     .product-image img{
-      width:100%;
-      height:100%;
+      max-width:100%;
+      max-height:100%;
+      width:auto;
+      height:auto;
       object-fit:contain;
-      padding:6px;
     }
 
     .photo-nav{
       position:absolute;
       top:50%;
       transform:translateY(-50%);
-      width:28px;
-      height:28px;
+      width:30px;
+      height:30px;
       border-radius:50%;
-      border:1px solid var(--line);
-      background:rgba(255,255,255,.92);
+      border:1px solid #d1d5db;
+      background:rgba(255,255,255,.95);
       color:var(--text);
-      font-size:16px;
+      font-size:17px;
       font-weight:800;
       display:grid;
       place-items:center;
@@ -448,9 +457,10 @@
 
     .product-promo{
       position:absolute;
-      left:12px;top:12px;
-      background:rgba(255,255,255,.88);
-      padding:6px 8px;
+      left:10px;top:10px;
+      background:rgba(255,255,255,.92);
+      border:1px solid #e5e7eb;
+      padding:5px 8px;
       border-radius:999px;
       font-size:11px;
       font-weight:800;
@@ -461,7 +471,7 @@
     .photo-counter{
       position:absolute;
       right:10px;bottom:10px;
-      background:rgba(17,24,39,.78);
+      background:rgba(17,24,39,.82);
       color:#fff;
       padding:4px 8px;
       border-radius:999px;
@@ -609,7 +619,7 @@
     .overlay{
       position:fixed;
       inset:0;
-      background:rgba(17,24,39,.52);
+      background:rgba(17,24,39,.56);
       display:none;
       z-index:60;
     }
@@ -631,31 +641,37 @@
 
     .modal-box{
       position:relative;
-      width:min(580px, calc(100% - 24px));
-      max-height:90vh;
+      width:min(640px, calc(100% - 24px));
+      max-height:92vh;
       overflow-y:auto;
-      margin:5vh auto;
+      margin:3vh auto;
       background:#fff;
       border-radius:18px;
       padding:20px;
       box-shadow:var(--shadow);
     }
 
+    /* Full photo stage in modal */
     .modal-stage{
       position:relative;
-      height:270px;
-      background:#f9fafb;
+      min-height:320px;
+      max-height:60vh;
+      width:100%;
+      background:#ffffff;
       border:1px solid var(--line);
       border-radius:14px;
-      display:grid;
-      place-items:center;
-      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:12px;
       margin:12px 0;
     }
 
     .modal-stage img{
-      width:100%;
-      height:100%;
+      max-width:100%;
+      max-height:55vh;
+      width:auto;
+      height:auto;
       object-fit:contain;
     }
 
@@ -667,14 +683,16 @@
     }
 
     .thumb-item{
-      width:56px;
-      height:56px;
+      width:62px;
+      height:62px;
       border-radius:10px;
       border:2px solid var(--line);
-      overflow:hidden;
-      padding:0;
+      padding:3px;
       background:#fff;
       flex-shrink:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
     }
 
     .thumb-item.active{
@@ -682,9 +700,11 @@
     }
 
     .thumb-item img{
-      width:100%;
-      height:100%;
-      object-fit:cover;
+      max-width:100%;
+      max-height:100%;
+      width:auto;
+      height:auto;
+      object-fit:contain;
     }
 
     .field-group{
@@ -752,17 +772,20 @@
 
     .cart-thumb{
       width:56px;height:56px;
-      display:grid;place-items:center;
-      background:linear-gradient(135deg,#f5e8ff,#fff7ed);
+      display:flex;align-items:center;justify-content:center;
+      background:#fff;
+      border:1px solid var(--line);
       border-radius:12px;
       font-size:28px;
-      overflow:hidden;
+      padding:3px;
     }
 
     .cart-thumb img{
-      width:100%;
-      height:100%;
-      object-fit:cover;
+      max-width:100%;
+      max-height:100%;
+      width:auto;
+      height:auto;
+      object-fit:contain;
     }
 
     .cart-item-name{
@@ -895,7 +918,7 @@
       </div>
 
       <div class="header-actions">
-        <button class="login-btn" id="openLoginBtn" type="button">Login</button>
+        <button class="login-btn" id="openLoginBtn" type="button">🔐 Login</button>
         <button class="cart-btn" id="openCartBtn" type="button">
           🛒 Cart <span class="cart-count" id="cartCount">0</span>
         </button>
@@ -1085,7 +1108,7 @@
     function syncLoginButton() {
       const btn = document.getElementById("openLoginBtn");
       const u = getUser();
-      btn.textContent = u && u.name ? `👤 ${u.name.split(" ")[0]}` : "Login";
+      btn.textContent = u && u.name ? `👤 ${u.name.split(" ")[0]}` : "🔐 Login";
     }
 
     function openLoginModal(afterLoginCallback = null, noticeText = "") {
@@ -1148,443 +1171,3 @@
         showToast(`Logged in as ${name}`);
 
         const cb = pendingAction;
-        pendingAction = null;
-        if (typeof cb === "function") cb();
-      });
-
-      document.getElementById("loginOverlay").classList.add("open");
-    }
-
-    function getCart() {
-      try {
-        return JSON.parse(localStorage.getItem("ganpatiCart") || "{}");
-      } catch {
-        return {};
-      }
-    }
-
-    function saveCart(cart) {
-      localStorage.setItem("ganpatiCart", JSON.stringify(cart));
-    }
-
-    function formatPrice(value) {
-      return "₹" + Number(value).toLocaleString("en-IN");
-    }
-
-    function getDiscount(current, old) {
-      return Math.round(((old - current) / old) * 100);
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById("toast");
-      toast.textContent = msg;
-      toast.classList.add("show");
-      clearTimeout(window.toastTimer);
-      window.toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
-    }
-
-    function updateCartCount() {
-      const cart = getCart();
-      const total = Object.values(cart).reduce((sum, qty) => sum + Number(qty || 0), 0);
-      document.getElementById("cartCount").textContent = total;
-    }
-
-    function renderCategoryNav() {
-      const nav = document.getElementById("categoryNav");
-      nav.innerHTML = categories.map(cat => `
-        <button type="button" class="nav-item ${selectedCategory === cat ? 'active' : ''}" data-category="${cat}">
-          ${cat === "All" ? "All Products" : cat}
-        </button>
-      `).join("");
-
-      nav.querySelectorAll("[data-category]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          selectedCategory = btn.dataset.category;
-          renderCategoryNav();
-          renderProducts();
-        });
-      });
-    }
-
-    function renderCategoryGrid() {
-      const grid = document.getElementById("categoryGrid");
-      grid.innerHTML = categories.filter(cat => cat !== "All").map(cat => `
-        <button type="button" class="category-card" data-category="${cat}">
-          <span class="category-emoji">${getEmojiForCategory(cat)}</span>
-          <span>${cat}</span>
-        </button>
-      `).join("");
-
-      grid.querySelectorAll("[data-category]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          selectedCategory = btn.dataset.category;
-          renderCategoryNav();
-          renderProducts();
-          document.getElementById("productsSection").scrollIntoView({ behavior: "smooth" });
-        });
-      });
-    }
-
-    function getEmojiForCategory(cat) {
-      const map = {
-        Electronics: "🎧",
-        Fashion: "👕",
-        "Home & Kitchen": "🏠",
-        Beauty: "🌸",
-        Toys: "🧸"
-      };
-      return map[cat] || "✨";
-    }
-
-    function changeCardSlide(id, delta, ev) {
-      if (ev) ev.stopPropagation();
-      const p = products.find(item => item.id === id);
-      if (!p || !p.images || p.images.length <= 1) return;
-      const cur = slideMap[id] || 0;
-      slideMap[id] = (cur + delta + p.images.length) % p.images.length;
-      renderProducts();
-    }
-
-    function renderProducts() {
-      const filtered = products.filter(product => {
-        const catMatch = selectedCategory === "All" || product.category === selectedCategory;
-        const text = (product.name + " " + (product.tagline || "") + " " + product.category).toLowerCase();
-        const searchMatch = text.includes(searchText.toLowerCase());
-        return catMatch && searchMatch;
-      });
-
-      document.getElementById("resultCount").textContent = filtered.length + " products";
-
-      const grid = document.getElementById("productGrid");
-      if (!filtered.length) {
-        grid.innerHTML = '<div class="empty-state">😕 No products found. Try another keyword or category.</div>';
-        return;
-      }
-
-      grid.innerHTML = filtered.map(product => {
-        const discount = getDiscount(product.price, product.oldPrice);
-        const hasImgs = product.images && product.images.length > 0;
-        const idx = hasImgs ? ((slideMap[product.id] || 0) % product.images.length) : 0;
-        const visualHtml = hasImgs
-          ? `<img src="${product.images[idx]}" alt="${product.name}" loading="lazy" />`
-          : `<span>${product.emoji}</span>`;
-
-        const slideControls = hasImgs && product.images.length > 1
-          ? `
-            <button type="button" class="photo-nav prev" title="Previous photo" onclick="changeCardSlide(${product.id}, -1, event)">‹</button>
-            <button type="button" class="photo-nav next" title="Next photo" onclick="changeCardSlide(${product.id}, 1, event)">›</button>
-            <span class="photo-counter">${idx + 1}/${product.images.length}</span>
-          `
-          : "";
-
-        return `
-          <article class="product-card">
-            <div class="product-image" data-gallery="${product.id}">
-              <span class="product-promo">${discount}% OFF</span>
-              ${visualHtml}
-              ${slideControls}
-            </div>
-            <div class="product-body">
-              <div class="product-category">${product.category}</div>
-              ${product.tagline ? `<div class="product-tagline">${product.tagline}</div>` : ""}
-              <div class="product-name" data-gallery="${product.id}">${product.name}</div>
-              <div class="rating">★ ${product.rating} | Popular</div>
-              <div class="price-row">
-                <span class="current-price">${formatPrice(product.price)}</span>
-                <span class="old-price">${formatPrice(product.oldPrice)}</span>
-                <span class="discount">${discount}% off</span>
-              </div>
-              <div class="card-btns">
-                <button class="add-cart" type="button" data-add="${product.id}">🛒 Add to Cart</button>
-                <button class="buy-now" type="button" data-buy="${product.id}">⚡ Buy Now</button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-
-      document.querySelectorAll("[data-add]").forEach(button => {
-        button.addEventListener("click", () => handleAddToCart(Number(button.dataset.add), false));
-      });
-
-      document.querySelectorAll("[data-buy]").forEach(button => {
-        button.addEventListener("click", () => handleAddToCart(Number(button.dataset.buy), true));
-      });
-
-      document.querySelectorAll("[data-gallery]").forEach(el => {
-        el.addEventListener("click", () => openPhotoGallery(Number(el.dataset.gallery)));
-      });
-    }
-
-    function openPhotoGallery(id) {
-      const p = products.find(item => item.id === id);
-      if (!p) return;
-
-      let mIdx = slideMap[id] || 0;
-      document.getElementById("photoModalTitle").textContent = p.name;
-      const disc = getDiscount(p.price, p.oldPrice);
-      document.getElementById("modalPriceInfo").innerHTML = `
-        <span class="current-price">${formatPrice(p.price)}</span>
-        <span class="old-price">${formatPrice(p.oldPrice)}</span>
-        <span class="discount">${disc}% off</span>
-      `;
-
-      const stage = document.getElementById("modalStage");
-      const thumbs = document.getElementById("modalThumbs");
-
-      function paintModal() {
-        if (p.images && p.images.length > 0) {
-          mIdx = ((mIdx % p.images.length) + p.images.length) % p.images.length;
-          const btns = p.images.length > 1
-            ? `
-              <button type="button" class="photo-nav prev" id="mPrev">‹</button>
-              <button type="button" class="photo-nav next" id="mNext">›</button>
-            `
-            : "";
-          stage.innerHTML = `<img src="${p.images[mIdx]}" alt="${p.name}" />${btns}`;
-          thumbs.innerHTML = p.images.map((src, i) => `
-            <button type="button" class="thumb-item ${i === mIdx ? 'active' : ''}" data-i="${i}">
-              <img src="${src}" alt="Photo ${i + 1}" />
-            </button>
-          `).join("");
-
-          thumbs.querySelectorAll(".thumb-item").forEach(tb => {
-            tb.addEventListener("click", () => {
-              mIdx = Number(tb.dataset.i);
-              paintModal();
-            });
-          });
-          const prev = document.getElementById("mPrev");
-          const next = document.getElementById("mNext");
-          if (prev) prev.addEventListener("click", () => { mIdx--; paintModal(); });
-          if (next) next.addEventListener("click", () => { mIdx++; paintModal(); });
-        } else {
-          stage.innerHTML = `<span style="font-size:88px">${p.emoji}</span>`;
-          thumbs.innerHTML = "";
-        }
-      }
-
-      paintModal();
-      document.getElementById("modalCartBtn").onclick = () => {
-        document.getElementById("photoOverlay").classList.remove("open");
-        handleAddToCart(p.id, false);
-      };
-      document.getElementById("modalBuyBtn").onclick = () => {
-        document.getElementById("photoOverlay").classList.remove("open");
-        handleAddToCart(p.id, true);
-      };
-      document.getElementById("photoOverlay").classList.add("open");
-    }
-
-    function executeAddToCart(id, openCartAfter) {
-      const cart = getCart();
-      cart[id] = (Number(cart[id]) || 0) + 1;
-      saveCart(cart);
-      updateCartCount();
-      showToast("Product added to cart!");
-      if (openCartAfter) {
-        renderCart();
-        document.getElementById("cartOverlay").classList.add("open");
-      }
-    }
-
-    function handleAddToCart(id, openCartAfter) {
-      const u = getUser();
-      if (!u || !u.name || !u.phone) {
-        openLoginModal(
-          () => executeAddToCart(id, openCartAfter),
-          "⚠️ प्रोडक्ट जोड़ने या खरीदने से पहले लॉगिन करना अनिवार्य है।"
-        );
-        return;
-      }
-      executeAddToCart(id, openCartAfter);
-    }
-
-    function orderOnWhatsApp() {
-      const u = getUser();
-      if (!u || !u.name || !u.phone) {
-        openLoginModal(orderOnWhatsApp, "⚠️ ऑर्डर भेजने से पहले लॉगिन करना अनिवार्य है।");
-        return;
-      }
-
-      const cart = getCart();
-      const entries = Object.entries(cart).filter(([, qty]) => Number(qty) > 0);
-      if (!entries.length) return;
-
-      let subtotal = 0;
-      let lines = [
-        "*New Order - Ganpati Traders*",
-        `*Customer:* ${u.name}`,
-        `*Phone:* ${u.phone}`,
-        u.address ? `*Address:* ${u.address}` : "",
-        ""
-      ].filter(Boolean);
-
-      entries.forEach(([id, qty], index) => {
-        const product = products.find(item => item.id === Number(id));
-        if (!product) return;
-        const itemTotal = product.price * qty;
-        subtotal += itemTotal;
-        lines.push(`${index + 1}. ${product.name}`);
-        lines.push(`   Qty: ${qty} x ${formatPrice(product.price)} = ${formatPrice(itemTotal)}`);
-      });
-
-      lines.push("");
-      lines.push(`*Subtotal:* ${formatPrice(subtotal)} (+ Delivery Charge)`);
-      lines.push("Please confirm my order and share delivery details.");
-
-      const message = encodeURIComponent(lines.join("\n"));
-      window.open(`https://wa.me/919310833172?text=${message}`, "_blank", "noopener");
-    }
-
-    function renderCart() {
-      const cart = getCart();
-      const entries = Object.entries(cart).filter(([, qty]) => Number(qty) > 0);
-
-      const itemsBox = document.getElementById("cartItems");
-      const totalBox = document.getElementById("cartTotal");
-
-      if (!entries.length) {
-        itemsBox.innerHTML = '<div class="cart-empty">🛒<br><br>Your cart is empty.</div>';
-        totalBox.innerHTML = "";
-        return;
-      }
-
-      let subtotal = 0;
-
-      itemsBox.innerHTML = entries.map(([id, qty]) => {
-        const product = products.find(item => item.id === Number(id));
-        if (!product) return "";
-        subtotal += product.price * qty;
-        const thumb = (product.images && product.images.length > 0)
-          ? `<img src="${product.images[0]}" alt="${product.name}" />`
-          : product.emoji;
-
-        return `
-          <div class="cart-item">
-            <div class="cart-thumb">${thumb}</div>
-            <div>
-              <div class="cart-item-name">${product.name}</div>
-              <div class="cart-item-price">${formatPrice(product.price)} each</div>
-              <div class="qty-row">
-                <button type="button" data-action="minus" data-id="${product.id}">−</button>
-                <span>${qty}</span>
-                <button type="button" data-action="plus" data-id="${product.id}">+</button>
-                <button type="button" class="remove-btn" data-action="remove" data-id="${product.id}">Remove</button>
-              </div>
-            </div>
-            <strong>${formatPrice(product.price * qty)}</strong>
-          </div>
-        `;
-      }).join("");
-
-      totalBox.innerHTML = `
-        <div class="total-line">
-          <span>Total</span>
-          <span>${formatPrice(subtotal)}</span>
-        </div>
-        <button type="button" class="checkout-btn" id="checkoutBtn">💬 Order on WhatsApp</button>
-      `;
-
-      document.querySelectorAll("[data-action='plus']").forEach(btn => {
-        btn.addEventListener("click", () => updateQuantity(Number(btn.dataset.id), 1));
-      });
-
-      document.querySelectorAll("[data-action='minus']").forEach(btn => {
-        btn.addEventListener("click", () => updateQuantity(Number(btn.dataset.id), -1));
-      });
-
-      document.querySelectorAll("[data-action='remove']").forEach(btn => {
-        btn.addEventListener("click", () => removeOne(Number(btn.dataset.id)));
-      });
-
-      document.getElementById("checkoutBtn").addEventListener("click", orderOnWhatsApp);
-    }
-
-    function updateQuantity(id, delta) {
-      const cart = getCart();
-      const current = Number(cart[id]) || 0;
-      const next = current + delta;
-
-      if (next <= 0) {
-        delete cart[id];
-      } else {
-        cart[id] = next;
-      }
-
-      saveCart(cart);
-      updateCartCount();
-      renderCart();
-    }
-
-    function removeOne(id) {
-      const cart = getCart();
-      delete cart[id];
-      saveCart(cart);
-      updateCartCount();
-      renderCart();
-      showToast("Product removed from cart.");
-    }
-
-    document.getElementById("searchForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      searchText = document.getElementById("searchInput").value.trim();
-      renderProducts();
-      document.getElementById("productsSection").scrollIntoView({ behavior: "smooth" });
-    });
-
-    document.getElementById("openLoginBtn").addEventListener("click", () => openLoginModal(null));
-    document.getElementById("closeLoginBtn").addEventListener("click", () => {
-      pendingAction = null;
-      document.getElementById("loginOverlay").classList.remove("open");
-    });
-    document.getElementById("loginOverlay").addEventListener("click", (e) => {
-      if (e.target === document.getElementById("loginOverlay")) {
-        pendingAction = null;
-        document.getElementById("loginOverlay").classList.remove("open");
-      }
-    });
-
-    document.getElementById("openCartBtn").addEventListener("click", () => {
-      renderCart();
-      document.getElementById("cartOverlay").classList.add("open");
-    });
-
-    document.getElementById("closeCartBtn").addEventListener("click", () => {
-      document.getElementById("cartOverlay").classList.remove("open");
-    });
-
-    document.getElementById("cartOverlay").addEventListener("click", (e) => {
-      if (e.target === document.getElementById("cartOverlay")) {
-        document.getElementById("cartOverlay").classList.remove("open");
-      }
-    });
-
-    document.getElementById("closePhotoBtn").addEventListener("click", () => {
-      document.getElementById("photoOverlay").classList.remove("open");
-    });
-
-    document.getElementById("photoOverlay").addEventListener("click", (e) => {
-      if (e.target === document.getElementById("photoOverlay")) {
-        document.getElementById("photoOverlay").classList.remove("open");
-      }
-    });
-
-    document.getElementById("shopNowBtn").addEventListener("click", () => {
-      document.getElementById("productsSection").scrollIntoView({ behavior: "smooth" });
-    });
-
-    document.getElementById("exploreBtn").addEventListener("click", () => {
-      document.getElementById("productsSection").scrollIntoView({ behavior: "smooth" });
-    });
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    syncLoginButton();
-    renderCategoryNav();
-    renderCategoryGrid();
-    renderProducts();
-    updateCartCount();
-  </script>
-</body>
-</html>
