@@ -1051,4 +1051,499 @@
       <div>
         <h3>Ganpati Traders</h3>
         <p>Your trusted shopping destination for essentials and lifestyle picks.</p>
-        <p>📞 Contact: <a href="tel:9310
+        <p>📞 Contact: <a href="tel:9310833172">9310833172</a></p>
+      </div>
+      <div class="footer-meta">© <span id="year"></span> Ganpati Traders</div>
+    </div>
+  </footer>
+
+  <!-- Photo Gallery Modal -->
+  <div class="overlay" id="photoOverlay">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
+      <div class="cart-head">
+        <h3 id="photoModalTitle" style="font-size:18px;margin:0">Product Photos</h3>
+        <button class="close-btn" id="closePhotoBtn" type="button" aria-label="Close photos">×</button>
+      </div>
+      <div class="modal-stage" id="modalStage"></div>
+      <div class="thumb-row" id="modalThumbs"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px;flex-wrap:wrap">
+        <div id="modalPriceInfo" class="price-row" style="margin:0"></div>
+        <button type="button" class="checkout-btn" style="width:auto;padding:10px 18px" id="modalCartBtn">🛒 Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="cartOverlay">
+    <aside class="cart-panel" aria-modal="true" role="dialog" aria-labelledby="cartTitle">
+      <div class="cart-head">
+        <h3 id="cartTitle">Your Cart</h3>
+        <button class="close-btn" id="closeCartBtn" type="button" aria-label="Close cart">×</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-total" id="cartTotal"></div>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        name: "5-Blade Vegetable Push Chopper",
+        tagline: "Vegetable push chopper",
+        category: "Home & Kitchen",
+        price: 249,
+        oldPrice: 499,
+        rating: 4.8,
+        emoji: "🔪",
+        images: [
+          "https://i.ibb.co/zVPxBnxd/51-Xq-BJmc0-EL-SL1080.jpg",
+          "https://i.ibb.co/2YnYrYTP/518-BOP1-Hl-UL-SL1280.jpg",
+          "https://i.ibb.co/2088NHLw/5196u2-At0-NL-SL1121.jpg",
+          "https://i.ibb.co/nMBtHWYj/51-Ed-FXUa-Ec-L-SL1024.jpg",
+          "https://i.ibb.co/3PV1S2f/51-Qxcn-Sl-PQL-SL1280.jpg",
+          "https://i.ibb.co/m3KCgKz/51-Dmzvceu-QL-SL1500.jpg"
+        ]
+      },
+      { id:2, name:"Wireless Bluetooth Headphones", category:"Electronics", price:1299, oldPrice:1999, rating:4.5, emoji:"🎧", images:[] },
+      { id:3, name:"Smart Watch Fitness Pro", category:"Electronics", price:1799, oldPrice:2499, rating:4.3, emoji:"⌚", images:[] },
+      { id:4, name:"Cotton Casual T-Shirt", category:"Fashion", price:499, oldPrice:799, rating:4.2, emoji:"👕", images:[] },
+      { id:5, name:"Urban Everyday Backpack", category:"Fashion", price:899, oldPrice:1299, rating:4.4, emoji:"🎒", images:[] },
+      { id:6, name:"Steel Water Bottle", category:"Home & Kitchen", price:349, oldPrice:599, rating:4.6, emoji:"🧴", images:[] },
+      { id:7, name:"Non-Stick Cooking Pan", category:"Home & Kitchen", price:799, oldPrice:1199, rating:4.1, emoji:"🍳", images:[] },
+      { id:8, name:"Daily Care Gift Set", category:"Beauty", price:599, oldPrice:899, rating:4.3, emoji:"💄", images:[] },
+      { id:9, name:"Indoor Green Plant", category:"Home & Kitchen", price:299, oldPrice:449, rating:4.7, emoji:"🪴", images:[] },
+      { id:10, name:"Kids Building Blocks Set", category:"Toys", price:699, oldPrice:999, rating:4.5, emoji:"🧸", images:[] },
+      { id:11, name:"Sports Training Shoes", category:"Fashion", price:1499, oldPrice:2199, rating:4.2, emoji:"👟", images:[] },
+      { id:12, name:"Classic Analog Watch", category:"Fashion", price:999, oldPrice:1599, rating:4.4, emoji:"⏱️", images:[] },
+      { id:13, name:"Desk LED Lamp", category:"Electronics", price:649, oldPrice:949, rating:4.1, emoji:"💡", images:[] }
+    ];
+
+    const categories = [
+      "All",
+      "Electronics",
+      "Fashion",
+      "Home & Kitchen",
+      "Beauty",
+      "Toys"
+    ];
+
+    let selectedCategory = "All";
+    let searchText = "";
+    let priceFilter = "all";
+    let discountFilter = 0;
+    let ratingFilter = 0;
+    let sortMode = "popular";
+    const slideMap = {};
+
+    function getCart() {
+      try {
+        return JSON.parse(localStorage.getItem("ganpatiCart") || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveCart(cart) {
+      localStorage.setItem("ganpatiCart", JSON.stringify(cart));
+    }
+
+    function formatPrice(value) {
+      return "₹" + Number(value).toLocaleString("en-IN");
+    }
+
+    function getDiscount(current, old) {
+      return Math.round(((old - current) / old) * 100);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    function updateCartCount() {
+      const cart = getCart();
+      const total = Object.values(cart).reduce((sum, qty) => sum + Number(qty || 0), 0);
+      document.getElementById("cartCount").textContent = total;
+    }
+
+    function renderCategoryNav() {
+      const nav = document.getElementById("categoryNav");
+      nav.innerHTML = categories.map(cat => `
+        <button type="button" class="nav-item ${selectedCategory === cat ? 'active' : ''}" data-category="${cat}">
+          ${cat === "All" ? "All Products" : cat}
+        </button>
+      `).join("");
+
+      nav.querySelectorAll("[data-category]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedCategory = btn.dataset.category;
+          renderCategoryNav();
+          renderProducts();
+        });
+      });
+    }
+
+    function renderCategoryGrid() {
+      const grid = document.getElementById("categoryGrid");
+      grid.innerHTML = categories.filter(cat => cat !== "All").map(cat => `
+        <button type="button" class="category-card" data-category="${cat}">
+          <span class="category-emoji">${getEmojiForCategory(cat)}</span>
+          <span>${cat}</span>
+        </button>
+      `).join("");
+
+      grid.querySelectorAll("[data-category]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedCategory = btn.dataset.category;
+          renderCategoryNav();
+          renderProducts();
+          document.getElementById("productsSection").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+    }
+
+    function getEmojiForCategory(cat) {
+      const map = {
+        Electronics: "🎧",
+        Fashion: "👕",
+        "Home & Kitchen": "🏠",
+        Beauty: "🌸",
+        Toys: "🧸"
+      };
+      return map[cat] || "✨";
+    }
+
+    function changeCardSlide(id, delta, ev) {
+      if (ev) ev.stopPropagation();
+      const p = products.find(item => item.id === id);
+      if (!p || !p.images || p.images.length <= 1) return;
+      const cur = slideMap[id] || 0;
+      slideMap[id] = (cur + delta + p.images.length) % p.images.length;
+      renderProducts();
+    }
+
+    function renderProducts() {
+      let filtered = products.filter(product => {
+        const catMatch = selectedCategory === "All" || product.category === selectedCategory;
+        const text = (product.name + " " + (product.tagline || "") + " " + product.category).toLowerCase();
+        const searchMatch = text.includes(searchText.toLowerCase());
+
+        let priceMatch = true;
+        if (priceFilter === "under300") priceMatch = product.price < 300;
+        else if (priceFilter === "300to999") priceMatch = product.price >= 300 && product.price <= 999;
+        else if (priceFilter === "1000plus") priceMatch = product.price >= 1000;
+
+        const disc = getDiscount(product.price, product.oldPrice);
+        const discMatch = disc >= discountFilter;
+        const rateMatch = product.rating >= ratingFilter;
+
+        return catMatch && searchMatch && priceMatch && discMatch && rateMatch;
+      });
+
+      if (sortMode === "low") filtered.sort((a, b) => a.price - b.price);
+      else if (sortMode === "high") filtered.sort((a, b) => b.price - a.price);
+      else if (sortMode === "discount") filtered.sort((a, b) => getDiscount(b.price, b.oldPrice) - getDiscount(a.price, a.oldPrice));
+
+      document.getElementById("resultCount").textContent = filtered.length + " products";
+
+      const grid = document.getElementById("productGrid");
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="empty-state">😕 No products found. Try another keyword, category, or filter.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(product => {
+        const discount = getDiscount(product.price, product.oldPrice);
+        const hasImgs = product.images && product.images.length > 0;
+        const idx = hasImgs ? ((slideMap[product.id] || 0) % product.images.length) : 0;
+        const visualHtml = hasImgs
+          ? `<img src="${product.images[idx]}" alt="${product.name}" loading="lazy" />`
+          : `<span>${product.emoji}</span>`;
+
+        const slideControls = hasImgs && product.images.length > 1
+          ? `
+            <button type="button" class="photo-nav prev" title="Previous photo" onclick="changeCardSlide(${product.id}, -1, event)">‹</button>
+            <button type="button" class="photo-nav next" title="Next photo" onclick="changeCardSlide(${product.id}, 1, event)">›</button>
+            <span class="photo-counter">${idx + 1}/${product.images.length}</span>
+          `
+          : "";
+
+        return `
+          <article class="product-card">
+            <div class="product-image" data-gallery="${product.id}">
+              <span class="product-promo">${discount}% OFF</span>
+              ${visualHtml}
+              ${slideControls}
+            </div>
+            <div class="product-body">
+              <div class="product-category">${product.category}</div>
+              ${product.tagline ? `<div class="product-tagline">${product.tagline}</div>` : ""}
+              <div class="product-name" data-gallery="${product.id}">${product.name}</div>
+              <div class="rating">★ ${product.rating} | Popular</div>
+              <div class="price-row">
+                <span class="current-price">${formatPrice(product.price)}</span>
+                <span class="old-price">${formatPrice(product.oldPrice)}</span>
+                <span class="discount">${discount}% off</span>
+              </div>
+              <div class="add-cart">
+                <button type="button" data-add="${product.id}">🛒 Add to Cart</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      document.querySelectorAll("[data-add]").forEach(button => {
+        button.addEventListener("click", () => addToCart(Number(button.dataset.add)));
+      });
+
+      document.querySelectorAll("[data-gallery]").forEach(el => {
+        el.addEventListener("click", () => openPhotoGallery(Number(el.dataset.gallery)));
+      });
+    }
+
+    function openPhotoGallery(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+
+      let mIdx = slideMap[id] || 0;
+      document.getElementById("photoModalTitle").textContent = p.name;
+      const disc = getDiscount(p.price, p.oldPrice);
+      document.getElementById("modalPriceInfo").innerHTML = `
+        <span class="current-price">${formatPrice(p.price)}</span>
+        <span class="old-price">${formatPrice(p.oldPrice)}</span>
+        <span class="discount">${disc}% off</span>
+      `;
+
+      const stage = document.getElementById("modalStage");
+      const thumbs = document.getElementById("modalThumbs");
+
+      function paintModal() {
+        if (p.images && p.images.length > 0) {
+          mIdx = ((mIdx % p.images.length) + p.images.length) % p.images.length;
+          const btns = p.images.length > 1
+            ? `
+              <button type="button" class="photo-nav prev" id="mPrev">‹</button>
+              <button type="button" class="photo-nav next" id="mNext">›</button>
+            `
+            : "";
+          stage.innerHTML = `<img src="${p.images[mIdx]}" alt="${p.name}" />${btns}`;
+          thumbs.innerHTML = p.images.map((src, i) => `
+            <button type="button" class="thumb-item ${i === mIdx ? 'active' : ''}" data-i="${i}">
+              <img src="${src}" alt="Photo ${i + 1}" />
+            </button>
+          `).join("");
+
+          thumbs.querySelectorAll(".thumb-item").forEach(tb => {
+            tb.addEventListener("click", () => {
+              mIdx = Number(tb.dataset.i);
+              paintModal();
+            });
+          });
+          const prev = document.getElementById("mPrev");
+          const next = document.getElementById("mNext");
+          if (prev) prev.addEventListener("click", () => { mIdx--; paintModal(); });
+          if (next) next.addEventListener("click", () => { mIdx++; paintModal(); });
+        } else {
+          stage.innerHTML = `<span style="font-size:88px">${p.emoji}</span>`;
+          thumbs.innerHTML = "";
+        }
+      }
+
+      paintModal();
+      document.getElementById("modalCartBtn").onclick = () => {
+        addToCart(p.id);
+        document.getElementById("photoOverlay").classList.remove("open");
+      };
+      document.getElementById("photoOverlay").classList.add("open");
+    }
+
+    function addToCart(id) {
+      const cart = getCart();
+      cart[id] = (Number(cart[id]) || 0) + 1;
+      saveCart(cart);
+      updateCartCount();
+      showToast("Product added to cart!");
+    }
+
+    function renderCart() {
+      const cart = getCart();
+      const entries = Object.entries(cart).filter(([, qty]) => Number(qty) > 0);
+
+      const itemsBox = document.getElementById("cartItems");
+      const totalBox = document.getElementById("cartTotal");
+
+      if (!entries.length) {
+        itemsBox.innerHTML = '<div class="cart-empty">🛒<br><br>Your cart is empty.</div>';
+        totalBox.innerHTML = "";
+        return;
+      }
+
+      let subtotal = 0;
+
+      itemsBox.innerHTML = entries.map(([id, qty]) => {
+        const product = products.find(item => item.id === Number(id));
+        if (!product) return "";
+        subtotal += product.price * qty;
+        const thumb = (product.images && product.images.length > 0)
+          ? `<img src="${product.images[0]}" alt="${product.name}" />`
+          : product.emoji;
+
+        return `
+          <div class="cart-item">
+            <div class="cart-thumb">${thumb}</div>
+            <div>
+              <div class="cart-item-name">${product.name}</div>
+              <div class="cart-item-price">${formatPrice(product.price)} each</div>
+              <div class="qty-row">
+                <button type="button" data-action="minus" data-id="${product.id}">−</button>
+                <span>${qty}</span>
+                <button type="button" data-action="plus" data-id="${product.id}">+</button>
+                <button type="button" class="remove-btn" data-action="remove" data-id="${product.id}">Remove</button>
+              </div>
+            </div>
+            <strong>${formatPrice(product.price * qty)}</strong>
+          </div>
+        `;
+      }).join("");
+
+      totalBox.innerHTML = `
+        <div class="total-line">
+          <span>Total</span>
+          <span>${formatPrice(subtotal)}</span>
+        </div>
+        <button type="button" class="checkout-btn" id="checkoutBtn">Checkout</button>
+      `;
+
+      document.querySelectorAll("[data-action='plus']").forEach(btn => {
+        btn.addEventListener("click", () => updateQuantity(Number(btn.dataset.id), 1));
+      });
+
+      document.querySelectorAll("[data-action='minus']").forEach(btn => {
+        btn.addEventListener("click", () => updateQuantity(Number(btn.dataset.id), -1));
+      });
+
+      document.querySelectorAll("[data-action='remove']").forEach(btn => {
+        btn.addEventListener("click", () => removeOne(Number(btn.dataset.id)));
+      });
+
+      document.getElementById("checkoutBtn").addEventListener("click", () => {
+        alert("Demo checkout: Connect Razorpay/UPI/backend to accept real orders.");
+      });
+    }
+
+    function updateQuantity(id, delta) {
+      const cart = getCart();
+      const current = Number(cart[id]) || 0;
+      const next = current + delta;
+
+      if (next <= 0) {
+        delete cart[id];
+      } else {
+        cart[id] = next;
+      }
+
+      saveCart(cart);
+      updateCartCount();
+      renderCart();
+    }
+
+    function removeOne(id) {
+      const cart = getCart();
+      delete cart[id];
+      saveCart(cart);
+      updateCartCount();
+      renderCart();
+      showToast("Product removed from cart.");
+    }
+
+    document.getElementById("searchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      searchText = document.getElementById("searchInput").value.trim();
+      renderProducts();
+      document.getElementById("productsSection").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.querySelectorAll('input[name="priceOpt"]').forEach(r => {
+      r.addEventListener("change", () => { priceFilter = r.value; renderProducts(); });
+    });
+
+    document.querySelectorAll('input[name="discOpt"]').forEach(r => {
+      r.addEventListener("change", () => { discountFilter = Number(r.value); renderProducts(); });
+    });
+
+    document.querySelectorAll('input[name="rateOpt"]').forEach(r => {
+      r.addEventListener("change", () => { ratingFilter = Number(r.value); renderProducts(); });
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", e => {
+      sortMode = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById("clearFiltersBtn").addEventListener("click", () => {
+      selectedCategory = "All";
+      searchText = "";
+      priceFilter = "all";
+      discountFilter = 0;
+      ratingFilter = 0;
+      sortMode = "popular";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("sortSelect").value = "popular";
+      document.querySelector('input[name="priceOpt"][value="all"]').checked = true;
+      document.querySelector('input[name="discOpt"][value="0"]').checked = true;
+      document.querySelector('input[name="rateOpt"][value="0"]').checked = true;
+      renderCategoryNav();
+      renderProducts();
+    });
+
+    document.getElementById("openCartBtn").addEventListener("click", () => {
+      renderCart();
+      document.getElementById("cartOverlay").classList.add("open");
+    });
+
+    document.getElementById("closeCartBtn").addEventListener("click", () => {
+      document.getElementById("cartOverlay").classList.remove("open");
+    });
+
+    document.getElementById("cartOverlay").addEventListener("click", (e) => {
+      if (e.target === document.getElementById("cartOverlay")) {
+        document.getElementById("cartOverlay").classList.remove("open");
+      }
+    });
+
+    document.getElementById("closePhotoBtn").addEventListener("click", () => {
+      document.getElementById("photoOverlay").classList.remove("open");
+    });
+
+    document.getElementById("photoOverlay").addEventListener("click", (e) => {
+      if (e.target === document.getElementById("photoOverlay")) {
+        document.getElementById("photoOverlay").classList.remove("open");
+      }
+    });
+
+    document.getElementById("shopNowBtn").addEventListener("click", () => {
+      document.getElementById("productsSection").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("exploreBtn").addEventListener("click", () => {
+      discountFilter = 30;
+      document.querySelector('input[name="discOpt"][value="30"]').checked = true;
+      renderProducts();
+      document.getElementById("productsSection").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    renderCategoryNav();
+    renderCategoryGrid();
+    renderProducts();
+    updateCartCount();
+  </script>
+</body>
+</html>
