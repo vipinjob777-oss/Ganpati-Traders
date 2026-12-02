@@ -29,7 +29,7 @@
       background:var(--bg);
     }
     a{text-decoration:none;color:inherit}
-    button,input,select{font:inherit}
+    button,input{font:inherit}
     button{cursor:pointer}
     img{max-width:100%;display:block}
 
@@ -95,7 +95,7 @@
 
     .search-wrap{
       flex:1;
-      max-width:700px;
+      max-width:650px;
       margin:0 auto;
     }
 
@@ -131,7 +131,20 @@
     .header-actions{
       display:flex;
       align-items:center;
+      gap:8px;
       margin-left:auto;
+      flex-shrink:0;
+    }
+
+    .login-btn{
+      background:var(--purple-700);
+      color:#fff;
+      border:0;
+      border-radius:10px;
+      padding:10px 14px;
+      font-weight:800;
+      font-size:13px;
+      white-space:nowrap;
     }
 
     .cart-btn{
@@ -145,6 +158,7 @@
       padding:10px 12px;
       font-weight:800;
       font-size:13px;
+      white-space:nowrap;
     }
 
     .cart-count{
@@ -321,7 +335,6 @@
       display:flex;
       justify-content:space-between;
       align-items:end;
-      flex-wrap:wrap;
       gap:12px;
       margin:24px 0 14px;
     }
@@ -375,92 +388,9 @@
       font-size:32px;
     }
 
-    /* Flipkart Filters Toolbar inside Layout */
-    .catalog-wrap{
-      display:grid;
-      grid-template-columns:250px 1fr;
-      gap:16px;
-      align-items:start;
-    }
-
-    .fk-filters-box{
-      background:#fff;
-      border:1px solid var(--line);
-      border-radius:18px;
-      padding:16px;
-      box-shadow:0 8px 18px rgba(17,24,39,.02);
-    }
-
-    .filter-top{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      padding-bottom:10px;
-      margin-bottom:12px;
-      border-bottom:1px solid var(--line);
-    }
-
-    .filter-top strong{
-      font-size:15px;
-      font-weight:800;
-    }
-
-    .clear-btn{
-      background:none;
-      border:0;
-      color:var(--purple-700);
-      font-size:12px;
-      font-weight:800;
-    }
-
-    .filter-sec{
-      padding-bottom:12px;
-      margin-bottom:12px;
-      border-bottom:1px solid #f2f4f7;
-    }
-
-    .filter-sec:last-child{
-      border-bottom:0;
-      margin-bottom:0;
-      padding-bottom:0;
-    }
-
-    .filter-sec-title{
-      font-size:11px;
-      font-weight:800;
-      text-transform:uppercase;
-      color:var(--muted);
-      letter-spacing:.05em;
-      margin-bottom:8px;
-    }
-
-    .filter-check{
-      display:flex;
-      align-items:center;
-      gap:8px;
-      font-size:13px;
-      margin-bottom:7px;
-      color:#374151;
-      cursor:pointer;
-    }
-
-    .filter-check input{
-      accent-color:var(--purple-700);
-    }
-
-    .sort-select{
-      background:#fff;
-      border:1px solid var(--line);
-      border-radius:10px;
-      padding:7px 10px;
-      font-size:12px;
-      font-weight:700;
-      color:var(--text);
-    }
-
     .product-grid{
       display:grid;
-      grid-template-columns:repeat(3,minmax(0,1fr));
+      grid-template-columns:repeat(4,minmax(0,1fr));
       gap:18px;
     }
 
@@ -481,7 +411,7 @@
 
     .product-image{
       position:relative;
-      height:200px;
+      height:190px;
       display:grid;place-items:center;
       background:linear-gradient(135deg,#f5e8ff,#fff7ed);
       font-size:82px;
@@ -519,7 +449,7 @@
     .product-promo{
       position:absolute;
       left:12px;top:12px;
-      background:rgba(255,255,255,.9);
+      background:rgba(255,255,255,.88);
       padding:6px 8px;
       border-radius:999px;
       font-size:11px;
@@ -564,7 +494,7 @@
 
     .product-name{
       min-height:42px;
-      margin:4px 0 6px;
+      margin:6px 0;
       font-size:15px;
       font-weight:800;
       line-height:1.4;
@@ -603,20 +533,34 @@
       font-weight:800;
     }
 
-    .add-cart{
-      width:100%;
+    .card-btns{
       margin-top:auto;
       padding-top:12px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:8px;
     }
 
-    .add-cart button{
+    .add-cart{
       width:100%;
       border:0;
       border-radius:10px;
       background:linear-gradient(135deg,var(--purple-700),var(--purple-900));
       color:#fff;
       font-weight:800;
-      padding:11px 12px;
+      font-size:12px;
+      padding:10px 8px;
+    }
+
+    .buy-now{
+      width:100%;
+      border:0;
+      border-radius:10px;
+      background:linear-gradient(135deg,var(--orange-500),var(--orange-600));
+      color:#fff;
+      font-weight:800;
+      font-size:12px;
+      padding:10px 8px;
     }
 
     .empty-state{
@@ -687,7 +631,7 @@
 
     .modal-box{
       position:relative;
-      width:min(600px, calc(100% - 24px));
+      width:min(580px, calc(100% - 24px));
       max-height:90vh;
       overflow-y:auto;
       margin:5vh auto;
@@ -699,7 +643,7 @@
 
     .modal-stage{
       position:relative;
-      height:280px;
+      height:270px;
       background:#f9fafb;
       border:1px solid var(--line);
       border-radius:14px;
@@ -723,8 +667,8 @@
     }
 
     .thumb-item{
-      width:58px;
-      height:58px;
+      width:56px;
+      height:56px;
       border-radius:10px;
       border:2px solid var(--line);
       overflow:hidden;
@@ -741,6 +685,26 @@
       width:100%;
       height:100%;
       object-fit:cover;
+    }
+
+    .field-group{
+      margin-bottom:12px;
+    }
+
+    .field-group label{
+      display:block;
+      font-size:12px;
+      font-weight:700;
+      margin-bottom:4px;
+      color:#374151;
+    }
+
+    .field-input{
+      width:100%;
+      border:1px solid var(--line);
+      border-radius:10px;
+      padding:9px 12px;
+      font-size:14px;
     }
 
     .cart-head{
@@ -881,7 +845,6 @@
     @media (max-width:980px){
       .header-inner{flex-wrap:wrap}
       .search-wrap{order:3;width:100%;max-width:none}
-      .catalog-wrap{grid-template-columns:1fr}
       .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
       .category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
     }
@@ -932,6 +895,7 @@
       </div>
 
       <div class="header-actions">
+        <button class="login-btn" id="openLoginBtn" type="button">Login</button>
         <button class="cart-btn" id="openCartBtn" type="button">
           🛒 Cart <span class="cart-count" id="cartCount">0</span>
         </button>
@@ -998,51 +962,10 @@
           <h2>Popular Products</h2>
           <p>Handpicked for quality and value</p>
         </div>
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <select id="sortSelect" class="sort-select" aria-label="Sort products">
-            <option value="popular">Sort: Popularity</option>
-            <option value="low">Price: Low to High</option>
-            <option value="high">Price: High to Low</option>
-            <option value="discount">Discount: High to Low</option>
-          </select>
-          <span class="section-meta" id="resultCount">0 products</span>
-        </div>
+        <span class="section-meta" id="resultCount">0 products</span>
       </div>
 
-      <div class="catalog-wrap">
-        <!-- Flipkart-style Filters Panel -->
-        <aside class="fk-filters-box" aria-label="Product filters">
-          <div class="filter-top">
-            <strong>Filters</strong>
-            <button type="button" class="clear-btn" id="clearFiltersBtn">CLEAR ALL</button>
-          </div>
-
-          <div class="filter-sec">
-            <div class="filter-sec-title">Price</div>
-            <label class="filter-check"><input type="radio" name="priceOpt" value="all" checked> All Prices</label>
-            <label class="filter-check"><input type="radio" name="priceOpt" value="under300"> Under ₹300</label>
-            <label class="filter-check"><input type="radio" name="priceOpt" value="300to999"> ₹300 – ₹999</label>
-            <label class="filter-check"><input type="radio" name="priceOpt" value="1000plus"> ₹1,000 & Above</label>
-          </div>
-
-          <div class="filter-sec">
-            <div class="filter-sec-title">Discount</div>
-            <label class="filter-check"><input type="radio" name="discOpt" value="0" checked> Any Discount</label>
-            <label class="filter-check"><input type="radio" name="discOpt" value="30"> 30% or more</label>
-            <label class="filter-check"><input type="radio" name="discOpt" value="40"> 40% or more</label>
-            <label class="filter-check"><input type="radio" name="discOpt" value="50"> 50% or more</label>
-          </div>
-
-          <div class="filter-sec">
-            <div class="filter-sec-title">Customer Ratings</div>
-            <label class="filter-check"><input type="radio" name="rateOpt" value="0" checked> All Ratings</label>
-            <label class="filter-check"><input type="radio" name="rateOpt" value="4.5"> 4.5 ★ & above</label>
-            <label class="filter-check"><input type="radio" name="rateOpt" value="4.0"> 4.0 ★ & above</label>
-          </div>
-        </aside>
-
-        <div id="productGrid" class="product-grid"></div>
-      </div>
+      <div id="productGrid" class="product-grid"></div>
     </div>
   </main>
 
@@ -1057,6 +980,17 @@
     </div>
   </footer>
 
+  <!-- Login Modal (Mandatory before Add to Cart / Buy Now) -->
+  <div class="overlay" id="loginOverlay">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+      <div class="cart-head">
+        <h3 id="loginModalTitle" style="font-size:20px;margin:0">Customer Login</h3>
+        <button class="close-btn" id="closeLoginBtn" type="button" aria-label="Close login">×</button>
+      </div>
+      <div id="loginModalBody" style="margin-top:12px"></div>
+    </div>
+  </div>
+
   <!-- Photo Gallery Modal -->
   <div class="overlay" id="photoOverlay">
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
@@ -1068,11 +1002,15 @@
       <div class="thumb-row" id="modalThumbs"></div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px;flex-wrap:wrap">
         <div id="modalPriceInfo" class="price-row" style="margin:0"></div>
-        <button type="button" class="checkout-btn" style="width:auto;padding:10px 18px" id="modalCartBtn">🛒 Add to Cart</button>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="add-cart" style="width:auto;padding:10px 14px" id="modalCartBtn">🛒 Add to Cart</button>
+          <button type="button" class="buy-now" style="width:auto;padding:10px 14px" id="modalBuyBtn">⚡ Buy Now</button>
+        </div>
       </div>
     </div>
   </div>
 
+  <!-- Cart Drawer -->
   <div class="overlay" id="cartOverlay">
     <aside class="cart-panel" aria-modal="true" role="dialog" aria-labelledby="cartTitle">
       <div class="cart-head">
@@ -1131,11 +1069,91 @@
 
     let selectedCategory = "All";
     let searchText = "";
-    let priceFilter = "all";
-    let discountFilter = 0;
-    let ratingFilter = 0;
-    let sortMode = "popular";
+    let pendingAction = null;
     const slideMap = {};
+
+    function getUser() {
+      try { return JSON.parse(localStorage.getItem("ganpatiUser") || "null"); }
+      catch { return null; }
+    }
+
+    function saveUser(u) {
+      if (u) localStorage.setItem("ganpatiUser", JSON.stringify(u));
+      else localStorage.removeItem("ganpatiUser");
+    }
+
+    function syncLoginButton() {
+      const btn = document.getElementById("openLoginBtn");
+      const u = getUser();
+      btn.textContent = u && u.name ? `👤 ${u.name.split(" ")[0]}` : "Login";
+    }
+
+    function openLoginModal(afterLoginCallback = null, noticeText = "") {
+      pendingAction = afterLoginCallback;
+      const u = getUser();
+      const box = document.getElementById("loginModalBody");
+
+      if (u && u.name && !afterLoginCallback) {
+        box.innerHTML = `
+          <div style="background:#f9fafb;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px;line-height:1.7">
+            <div><strong>Name:</strong> ${u.name}</div>
+            <div><strong>Mobile:</strong> ${u.phone || "-"}</div>
+            <div><strong>Address:</strong> ${u.address || "-"}</div>
+          </div>
+          <button type="button" class="remove-btn" style="font-size:12px;margin:12px 0 0;padding:0" id="logoutBtn">Logout</button>
+        `;
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+          saveUser(null);
+          syncLoginButton();
+          openLoginModal(null);
+          showToast("Logged out");
+        });
+        document.getElementById("loginOverlay").classList.add("open");
+        return;
+      }
+
+      const alertHtml = noticeText
+        ? `<div style="background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;padding:10px 12px;border-radius:10px;font-size:13px;font-weight:700;margin-bottom:12px">${noticeText}</div>`
+        : "";
+
+      box.innerHTML = `
+        ${alertHtml}
+        <form id="loginForm">
+          <div class="field-group">
+            <label for="uName">Customer Name *</label>
+            <input class="field-input" type="text" id="uName" required value="${u ? (u.name || '') : ''}" placeholder="Enter your full name" />
+          </div>
+          <div class="field-group">
+            <label for="uPhone">Mobile Number *</label>
+            <input class="field-input" type="tel" id="uPhone" required pattern="[0-9]{10}" value="${u ? (u.phone || '') : ''}" placeholder="10-digit mobile number" />
+          </div>
+          <div class="field-group">
+            <label for="uAddr">Delivery Address *</label>
+            <input class="field-input" type="text" id="uAddr" required value="${u ? (u.address || '') : ''}" placeholder="House no, Street, City" />
+          </div>
+          <button type="submit" class="checkout-btn">Login & Continue</button>
+        </form>
+      `;
+
+      document.getElementById("loginForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const name = document.getElementById("uName").value.trim();
+        const phone = document.getElementById("uPhone").value.trim();
+        const address = document.getElementById("uAddr").value.trim();
+        if (!name || !phone || !address) return;
+
+        saveUser({ name, phone, address });
+        syncLoginButton();
+        document.getElementById("loginOverlay").classList.remove("open");
+        showToast(`Logged in as ${name}`);
+
+        const cb = pendingAction;
+        pendingAction = null;
+        if (typeof cb === "function") cb();
+      });
+
+      document.getElementById("loginOverlay").classList.add("open");
+    }
 
     function getCart() {
       try {
@@ -1228,32 +1246,18 @@
     }
 
     function renderProducts() {
-      let filtered = products.filter(product => {
+      const filtered = products.filter(product => {
         const catMatch = selectedCategory === "All" || product.category === selectedCategory;
         const text = (product.name + " " + (product.tagline || "") + " " + product.category).toLowerCase();
         const searchMatch = text.includes(searchText.toLowerCase());
-
-        let priceMatch = true;
-        if (priceFilter === "under300") priceMatch = product.price < 300;
-        else if (priceFilter === "300to999") priceMatch = product.price >= 300 && product.price <= 999;
-        else if (priceFilter === "1000plus") priceMatch = product.price >= 1000;
-
-        const disc = getDiscount(product.price, product.oldPrice);
-        const discMatch = disc >= discountFilter;
-        const rateMatch = product.rating >= ratingFilter;
-
-        return catMatch && searchMatch && priceMatch && discMatch && rateMatch;
+        return catMatch && searchMatch;
       });
-
-      if (sortMode === "low") filtered.sort((a, b) => a.price - b.price);
-      else if (sortMode === "high") filtered.sort((a, b) => b.price - a.price);
-      else if (sortMode === "discount") filtered.sort((a, b) => getDiscount(b.price, b.oldPrice) - getDiscount(a.price, a.oldPrice));
 
       document.getElementById("resultCount").textContent = filtered.length + " products";
 
       const grid = document.getElementById("productGrid");
       if (!filtered.length) {
-        grid.innerHTML = '<div class="empty-state">😕 No products found. Try another keyword, category, or filter.</div>';
+        grid.innerHTML = '<div class="empty-state">😕 No products found. Try another keyword or category.</div>';
         return;
       }
 
@@ -1290,8 +1294,9 @@
                 <span class="old-price">${formatPrice(product.oldPrice)}</span>
                 <span class="discount">${discount}% off</span>
               </div>
-              <div class="add-cart">
-                <button type="button" data-add="${product.id}">🛒 Add to Cart</button>
+              <div class="card-btns">
+                <button class="add-cart" type="button" data-add="${product.id}">🛒 Add to Cart</button>
+                <button class="buy-now" type="button" data-buy="${product.id}">⚡ Buy Now</button>
               </div>
             </div>
           </article>
@@ -1299,7 +1304,11 @@
       }).join("");
 
       document.querySelectorAll("[data-add]").forEach(button => {
-        button.addEventListener("click", () => addToCart(Number(button.dataset.add)));
+        button.addEventListener("click", () => handleAddToCart(Number(button.dataset.add), false));
+      });
+
+      document.querySelectorAll("[data-buy]").forEach(button => {
+        button.addEventListener("click", () => handleAddToCart(Number(button.dataset.buy), true));
       });
 
       document.querySelectorAll("[data-gallery]").forEach(el => {
@@ -1357,18 +1366,75 @@
 
       paintModal();
       document.getElementById("modalCartBtn").onclick = () => {
-        addToCart(p.id);
         document.getElementById("photoOverlay").classList.remove("open");
+        handleAddToCart(p.id, false);
+      };
+      document.getElementById("modalBuyBtn").onclick = () => {
+        document.getElementById("photoOverlay").classList.remove("open");
+        handleAddToCart(p.id, true);
       };
       document.getElementById("photoOverlay").classList.add("open");
     }
 
-    function addToCart(id) {
+    function executeAddToCart(id, openCartAfter) {
       const cart = getCart();
       cart[id] = (Number(cart[id]) || 0) + 1;
       saveCart(cart);
       updateCartCount();
       showToast("Product added to cart!");
+      if (openCartAfter) {
+        renderCart();
+        document.getElementById("cartOverlay").classList.add("open");
+      }
+    }
+
+    function handleAddToCart(id, openCartAfter) {
+      const u = getUser();
+      if (!u || !u.name || !u.phone) {
+        openLoginModal(
+          () => executeAddToCart(id, openCartAfter),
+          "⚠️ प्रोडक्ट जोड़ने या खरीदने से पहले लॉगिन करना अनिवार्य है।"
+        );
+        return;
+      }
+      executeAddToCart(id, openCartAfter);
+    }
+
+    function orderOnWhatsApp() {
+      const u = getUser();
+      if (!u || !u.name || !u.phone) {
+        openLoginModal(orderOnWhatsApp, "⚠️ ऑर्डर भेजने से पहले लॉगिन करना अनिवार्य है।");
+        return;
+      }
+
+      const cart = getCart();
+      const entries = Object.entries(cart).filter(([, qty]) => Number(qty) > 0);
+      if (!entries.length) return;
+
+      let subtotal = 0;
+      let lines = [
+        "*New Order - Ganpati Traders*",
+        `*Customer:* ${u.name}`,
+        `*Phone:* ${u.phone}`,
+        u.address ? `*Address:* ${u.address}` : "",
+        ""
+      ].filter(Boolean);
+
+      entries.forEach(([id, qty], index) => {
+        const product = products.find(item => item.id === Number(id));
+        if (!product) return;
+        const itemTotal = product.price * qty;
+        subtotal += itemTotal;
+        lines.push(`${index + 1}. ${product.name}`);
+        lines.push(`   Qty: ${qty} x ${formatPrice(product.price)} = ${formatPrice(itemTotal)}`);
+      });
+
+      lines.push("");
+      lines.push(`*Subtotal:* ${formatPrice(subtotal)} (+ Delivery Charge)`);
+      lines.push("Please confirm my order and share delivery details.");
+
+      const message = encodeURIComponent(lines.join("\n"));
+      window.open(`https://wa.me/919310833172?text=${message}`, "_blank", "noopener");
     }
 
     function renderCart() {
@@ -1417,7 +1483,7 @@
           <span>Total</span>
           <span>${formatPrice(subtotal)}</span>
         </div>
-        <button type="button" class="checkout-btn" id="checkoutBtn">Checkout</button>
+        <button type="button" class="checkout-btn" id="checkoutBtn">💬 Order on WhatsApp</button>
       `;
 
       document.querySelectorAll("[data-action='plus']").forEach(btn => {
@@ -1432,9 +1498,7 @@
         btn.addEventListener("click", () => removeOne(Number(btn.dataset.id)));
       });
 
-      document.getElementById("checkoutBtn").addEventListener("click", () => {
-        alert("Demo checkout: Connect Razorpay/UPI/backend to accept real orders.");
-      });
+      document.getElementById("checkoutBtn").addEventListener("click", orderOnWhatsApp);
     }
 
     function updateQuantity(id, delta) {
@@ -1469,37 +1533,16 @@
       document.getElementById("productsSection").scrollIntoView({ behavior: "smooth" });
     });
 
-    document.querySelectorAll('input[name="priceOpt"]').forEach(r => {
-      r.addEventListener("change", () => { priceFilter = r.value; renderProducts(); });
+    document.getElementById("openLoginBtn").addEventListener("click", () => openLoginModal(null));
+    document.getElementById("closeLoginBtn").addEventListener("click", () => {
+      pendingAction = null;
+      document.getElementById("loginOverlay").classList.remove("open");
     });
-
-    document.querySelectorAll('input[name="discOpt"]').forEach(r => {
-      r.addEventListener("change", () => { discountFilter = Number(r.value); renderProducts(); });
-    });
-
-    document.querySelectorAll('input[name="rateOpt"]').forEach(r => {
-      r.addEventListener("change", () => { ratingFilter = Number(r.value); renderProducts(); });
-    });
-
-    document.getElementById("sortSelect").addEventListener("change", e => {
-      sortMode = e.target.value;
-      renderProducts();
-    });
-
-    document.getElementById("clearFiltersBtn").addEventListener("click", () => {
-      selectedCategory = "All";
-      searchText = "";
-      priceFilter = "all";
-      discountFilter = 0;
-      ratingFilter = 0;
-      sortMode = "popular";
-      document.getElementById("searchInput").value = "";
-      document.getElementById("sortSelect").value = "popular";
-      document.querySelector('input[name="priceOpt"][value="all"]').checked = true;
-      document.querySelector('input[name="discOpt"][value="0"]').checked = true;
-      document.querySelector('input[name="rateOpt"][value="0"]').checked = true;
-      renderCategoryNav();
-      renderProducts();
+    document.getElementById("loginOverlay").addEventListener("click", (e) => {
+      if (e.target === document.getElementById("loginOverlay")) {
+        pendingAction = null;
+        document.getElementById("loginOverlay").classList.remove("open");
+      }
     });
 
     document.getElementById("openCartBtn").addEventListener("click", () => {
@@ -1532,14 +1575,12 @@
     });
 
     document.getElementById("exploreBtn").addEventListener("click", () => {
-      discountFilter = 30;
-      document.querySelector('input[name="discOpt"][value="30"]').checked = true;
-      renderProducts();
       document.getElementById("productsSection").scrollIntoView({ behavior: "smooth" });
     });
 
     document.getElementById("year").textContent = new Date().getFullYear();
 
+    syncLoginButton();
     renderCategoryNav();
     renderCategoryGrid();
     renderProducts();
